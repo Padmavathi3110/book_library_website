@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lumen Books — Discover Your Next Great Read</title>
+<meta name="description" content="Lumen Books — A premium book discovery and search platform. Browse, search, compare, and save your favorite books." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+  /* ---------- THEME VARIABLES ---------- */
+  :root {
+    --bg: #faf8f5;
+    --bg-alt: #ffffff;
+    --bg-elev: #ffffff;
+    --text: #1a1613;
+    --text-muted: #5b554f;
+    --text-subtle: #8a8278;
+    --border: #e8e3dc;
+    --border-strong: #d4cec4;
+    --accent: #b8450a;
+    --accent-soft: #fde8d8;
+    --accent-2: #1e3a34;
+    --gold: #c59d3a;
+    --shadow-sm: 0 1px 2px rgba(26,22,19,.06), 0 1px 1px rgba(26,22,19,.04);
+    --shadow: 0 4px 12px rgba(26,22,19,.06), 0 2px 4px rgba(26,22,19,.04);
+    --shadow-lg: 0 20px 40px rgba(26,22,19,.10), 0 8px 16px rgba(26,22,19,.06);
+    --radius: 14px;
+  }
+  html[data-theme="dark"] {
+    --bg: #0f0d0c;
+    --bg-alt: #161311;
+    --bg-elev: #1d1916;
+    --text: #f2eee8;
+    --text-muted: #b3aca2;
+    --text-subtle: #7a7268;
+    --border: #2a2522;
+    --border-strong: #3a3330;
+    --accent: #e8641c;
+    --accent-soft: #3a2415;
+    --accent-2: #8fb8ad;
+    --gold: #e5c158;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+    --shadow: 0 4px 14px rgba(0,0,0,.5);
+    --shadow-lg: 0 20px 40px rgba(0,0,0,.6);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+    transition: background .3s ease, color .3s ease;
+  }
+  .font-serif { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.01em; }
+
+  /* ---------- LAYOUT HELPERS ---------- */
+  .container-x { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .container-x { padding: 0 32px; } }
+  @media (min-width: 1024px) { .container-x { padding: 0 48px; } }
+
+  /* ---------- NAVBAR ---------- */
+  .navbar {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow .25s ease;
+  }
+  .navbar.scrolled { box-shadow: var(--shadow); }
+  .nav-link {
+    color: var(--text-muted); font-weight: 500; font-size: 14px;
+    padding: 8px 14px; border-radius: 8px; transition: all .2s;
+    position: relative;
+  }
+  .nav-link:hover { color: var(--text); background: var(--bg-elev); }
+  .nav-link.active { color: var(--accent); }
+  .nav-link.active::after {
+    content: ''; position: absolute; bottom: -18px; left: 14px; right: 14px;
+    height: 2px; background: var(--accent); border-radius: 2px;
+  }
+
+  /* ---------- BUTTONS ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 14px;
+    cursor: pointer; transition: all .2s ease; border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .btn-primary { background: var(--text); color: var(--bg); }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--text); border-color: var(--border-strong); }
+  .btn-ghost:hover { background: var(--bg-elev); border-color: var(--text-muted); }
+  .btn-icon {
+    width: 40px; height: 40px; padding: 0; justify-content: center;
+    border-radius: 10px; background: transparent; border: 1px solid var(--border);
+    color: var(--text); cursor: pointer; transition: all .2s;
+  }
+  .btn-icon:hover { background: var(--bg-elev); border-color: var(--border-strong); }
+
+  /* ---------- CARDS ---------- */
+  .book-card {
+    background: var(--bg-alt); border-radius: var(--radius);
+    overflow: hidden; cursor: pointer; transition: all .3s cubic-bezier(.4,0,.2,1);
+    border: 1px solid var(--border);
+    display: flex; flex-direction: column;
+  }
+  .book-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--border-strong); }
+  .book-cover-wrap {
+    aspect-ratio: 2/3; background: var(--bg-elev); position: relative;
+    overflow: hidden;
+  }
+  .book-cover-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .5s cubic-bezier(.4,0,.2,1);
+  }
+  .book-card:hover .book-cover-wrap img { transform: scale(1.05); }
+  .book-card-body { padding: 14px 14px 16px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .book-title {
+    font-family: 'Fraunces', serif; font-weight: 600; font-size: 15px;
+    line-height: 1.3; color: var(--text);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .book-author { font-size: 13px; color: var(--text-muted); }
+  .book-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-subtle); margin-top: auto; }
+
+  .genre-card {
+    position: relative; padding: 28px 22px; border-radius: var(--radius);
+    background: var(--bg-alt); border: 1px solid var(--border);
+    cursor: pointer; transition: all .3s; overflow: hidden;
+  }
+  .genre-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
+  .genre-card::before {
+    content: ''; position: absolute; inset: 0; opacity: 0;
+    background: linear-gradient(135deg, var(--accent-soft), transparent);
+    transition: opacity .3s;
+  }
+  .genre-card:hover::before { opacity: 1; }
+  .genre-card > * { position: relative; z-index: 1; }
+
+  .author-card {
+    text-align: center; padding: 22px 16px; border-radius: var(--radius);
+    background: var(--bg-alt); border: 1px solid var(--border);
+    cursor: pointer; transition: all .3s;
+  }
+  .author-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .author-avatar {
+    width: 90px; height: 90px; border-radius: 50%; margin: 0 auto 12px;
+    background: linear-gradient(135deg, var(--accent-soft), var(--bg-elev));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif; font-size: 32px; font-weight: 700; color: var(--accent);
+    border: 2px solid var(--border);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative; padding: 80px 0 60px; overflow: hidden;
+    background: radial-gradient(ellipse at 20% 10%, var(--accent-soft) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 90%, color-mix(in srgb, var(--accent-2) 15%, transparent) 0%, transparent 50%);
+  }
+  html[data-theme="dark"] .hero {
+    background: radial-gradient(ellipse at 20% 10%, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 90%, color-mix(in srgb, var(--accent-2) 20%, transparent) 0%, transparent 50%);
+  }
+
+  .search-wrap {
+    position: relative; max-width: 720px; margin: 30px auto 0;
+  }
+  .search-box {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--bg-elev); border: 1px solid var(--border-strong);
+    border-radius: 16px; padding: 8px 8px 8px 18px;
+    box-shadow: var(--shadow);
+    transition: all .25s;
+  }
+  .search-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent); }
+  .search-box input {
+    flex: 1; border: none; background: transparent; outline: none;
+    color: var(--text); font-size: 16px; padding: 10px 4px;
+  }
+  .search-box input::placeholder { color: var(--text-subtle); }
+  .suggestions {
+    position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+    background: var(--bg-elev); border: 1px solid var(--border);
+    border-radius: 14px; box-shadow: var(--shadow-lg); max-height: 420px; overflow-y: auto;
+    z-index: 40; display: none;
+  }
+  .suggestions.open { display: block; animation: fadeSlide .2s ease; }
+  .suggestion-item {
+    display: flex; gap: 12px; padding: 10px 14px; cursor: pointer;
+    align-items: center; transition: background .15s;
+    border-bottom: 1px solid var(--border);
+  }
+  .suggestion-item:last-child { border-bottom: none; }
+  .suggestion-item:hover, .suggestion-item.highlight { background: var(--bg); }
+  .suggestion-item img { width: 36px; height: 54px; object-fit: cover; border-radius: 4px; flex-shrink: 0; }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: 56px 0; }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 28px; gap: 16px; flex-wrap: wrap; }
+  .section-title { font-family: 'Fraunces', serif; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+  .section-sub { color: var(--text-muted); font-size: 14px; margin-top: 6px; }
+
+  /* ---------- CAROUSEL ---------- */
+  .carousel {
+    display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding-bottom: 14px; margin: 0 -20px; padding-left: 20px; padding-right: 20px;
+    scrollbar-width: thin;
+  }
+  .carousel::-webkit-scrollbar { height: 8px; }
+  .carousel::-webkit-scrollbar-track { background: transparent; }
+  .carousel::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+  .carousel > .book-card { flex: 0 0 200px; scroll-snap-align: start; }
+  @media (min-width: 768px) { .carousel > .book-card { flex: 0 0 220px; } }
+
+  /* ---------- GRID ---------- */
+  .grid-books {
+    display: grid; gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (min-width: 640px) { .grid-books { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 900px) { .grid-books { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 1200px) { .grid-books { grid-template-columns: repeat(5, 1fr); } }
+
+  .grid-genres { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 640px) { .grid-genres { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 900px) { .grid-genres { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 1100px) { .grid-genres { grid-template-columns: repeat(6, 1fr); } }
+
+  .grid-authors { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 640px) { .grid-authors { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 900px) { .grid-authors { grid-template-columns: repeat(5, 1fr); } }
+
+  /* ---------- BADGES / PILLS ---------- */
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 500;
+    background: var(--bg-elev); color: var(--text-muted); border: 1px solid var(--border);
+  }
+  .pill-accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .pill-gold { background: color-mix(in srgb, var(--gold) 18%, transparent); color: var(--gold); border-color: transparent; }
+
+  /* ---------- STARS ---------- */
+  .stars { color: var(--gold); letter-spacing: 1px; font-size: 13px; }
+  .rating-inline { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+  /* ---------- DETAIL PAGE ---------- */
+  .book-hero {
+    display: grid; gap: 40px; align-items: start;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 900px) {
+    .book-hero { grid-template-columns: 300px 1fr; gap: 56px; }
+  }
+  .detail-cover {
+    width: 100%; max-width: 300px; aspect-ratio: 2/3; border-radius: var(--radius);
+    box-shadow: var(--shadow-lg); object-fit: cover; margin: 0 auto;
+    display: block;
+  }
+  @media (min-width: 900px) { .detail-cover { margin: 0; position: sticky; top: 100px; } }
+
+  /* ---------- TABS ---------- */
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 24px; overflow-x: auto; }
+  .tab {
+    padding: 12px 16px; cursor: pointer; font-weight: 500; font-size: 14px;
+    color: var(--text-muted); border-bottom: 2px solid transparent; white-space: nowrap;
+    transition: all .2s;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ---------- FILTERS ---------- */
+  .filter-panel {
+    background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px; margin-bottom: 24px;
+  }
+  .filter-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .chip {
+    padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 500;
+    background: var(--bg-elev); color: var(--text-muted); border: 1px solid var(--border);
+    cursor: pointer; transition: all .2s; white-space: nowrap;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--text); }
+  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .field {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .field label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
+  .input, .select {
+    padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--bg-alt); color: var(--text); font-size: 14px; outline: none;
+    transition: border-color .2s;
+  }
+  .input:focus, .select:focus { border-color: var(--accent); }
+
+  /* ---------- MODAL ---------- */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 100;
+    display: none; align-items: center; justify-content: center; padding: 20px;
+    backdrop-filter: blur(6px);
+  }
+  .modal-backdrop.open { display: flex; animation: fadeIn .2s; }
+  .modal {
+    background: var(--bg-alt); border-radius: 20px; max-width: 900px; width: 100%;
+    max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border); animation: scaleIn .25s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* ---------- TOAST ---------- */
+  .toast-wrap { position: fixed; bottom: 24px; right: 24px; z-index: 200; display: flex; flex-direction: column; gap: 10px; }
+  .toast {
+    background: var(--text); color: var(--bg); padding: 12px 18px; border-radius: 12px;
+    font-size: 14px; font-weight: 500; box-shadow: var(--shadow-lg);
+    animation: slideInRight .3s cubic-bezier(.4,0,.2,1);
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  /* ---------- PROGRESS BARS ---------- */
+  .progress-track { height: 8px; background: var(--bg-elev); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--gold)); border-radius: 999px; transition: width .8s ease; }
+
+  .stat-card {
+    background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px;
+  }
+  .stat-num { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 700; color: var(--accent); line-height: 1; }
+
+  /* ---------- QUOTE CARD ---------- */
+  .quote-card {
+    background: linear-gradient(135deg, var(--accent-2), color-mix(in srgb, var(--accent-2) 70%, black));
+    color: #fff; padding: 40px 32px; border-radius: 20px; position: relative; overflow: hidden;
+  }
+  .quote-card::before {
+    content: '“'; position: absolute; top: -30px; left: 10px;
+    font-family: 'Fraunces', serif; font-size: 200px; color: rgba(255,255,255,.08);
+    line-height: 1;
+  }
+  .quote-text { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500; line-height: 1.5; position: relative; }
+  .quote-author { margin-top: 16px; font-weight: 500; opacity: .85; }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before { content: ''; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+  .timeline-item { position: relative; padding-bottom: 24px; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -28px; top: 6px; width: 16px; height: 16px;
+    border-radius: 50%; background: var(--accent); border: 3px solid var(--bg-alt);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .timeline-year { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700; color: var(--accent); }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    background: var(--bg-alt); border-top: 1px solid var(--border); margin-top: 80px;
+    padding: 60px 0 30px;
+  }
+
+  /* ---------- ANIMATIONS ---------- */
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes scaleIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+  @keyframes slideInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+
+  .skeleton {
+    background: linear-gradient(90deg, var(--bg-elev) 0px, var(--border) 40px, var(--bg-elev) 80px);
+    background-size: 400px 100%; animation: shimmer 1.4s infinite linear;
+    border-radius: 8px;
+  }
+
+  .fade-in { animation: fadeIn .4s ease both; }
+
+  /* ---------- COMPARE ---------- */
+  .compare-bar {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 999px;
+    box-shadow: var(--shadow-lg); display: none; align-items: center; gap: 12px;
+    z-index: 60; font-size: 14px;
+  }
+  .compare-bar.show { display: flex; animation: slideInRight .25s ease; }
+
+  /* ---------- MOBILE NAV ---------- */
+  .mobile-menu { display: none; }
+  @media (max-width: 900px) {
+    .desktop-nav { display: none; }
+    .mobile-menu { display: block; }
+    .mobile-menu-panel {
+      position: fixed; inset: 0; background: var(--bg-alt); z-index: 90;
+      padding: 80px 24px 24px; transform: translateX(100%); transition: transform .3s ease;
+    }
+    .mobile-menu-panel.open { transform: translateX(0); }
+  }
+
+  /* ---------- UTIL ---------- */
+  .link-accent { color: var(--accent); text-decoration: none; font-weight: 500; }
+  .link-accent:hover { text-decoration: underline; }
+  .divider { height: 1px; background: var(--border); margin: 24px 0; }
+  .muted { color: var(--text-muted); }
+  .subtle { color: var(--text-subtle); font-size: 13px; }
+  mark { background: var(--accent-soft); color: var(--accent); padding: 0 2px; border-radius: 3px; }
+  html[data-theme="dark"] mark { background: color-mix(in srgb, var(--accent) 25%, transparent); }
+
+  .empty-state {
+    text-align: center; padding: 80px 20px;
+  }
+  .empty-state-icon {
+    width: 80px; height: 80px; margin: 0 auto 20px;
+    background: var(--accent-soft); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar" id="navbar">
+  <div class="container-x flex items-center justify-between h-[64px]">
+    <a href="#/" class="flex items-center gap-2 no-underline">
+      <div style="width:36px;height:36px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-family:Fraunces,serif;font-weight:700;font-size:20px;">L</div>
+      <span class="font-serif text-xl font-bold" style="color:var(--text);">Lumen Books</span>
+    </a>
+
+    <div class="desktop-nav flex items-center gap-1">
+      <a href="#/" class="nav-link" data-route="/">Home</a>
+      <a href="#/search" class="nav-link" data-route="/search">Search</a>
+      <a href="#/explore" class="nav-link" data-route="/explore">Explore</a>
+      <a href="#/genres" class="nav-link" data-route="/genres">Genres</a>
+      <a href="#/wishlist" class="nav-link" data-route="/wishlist">Bookshelf</a>
+      <a href="#/dashboard" class="nav-link" data-route="/dashboard">Dashboard</a>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button class="btn-icon" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
+        <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="btn-icon mobile-menu" id="mobileMenuBtn" aria-label="Menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu-panel" id="mobileMenuPanel">
+  <div class="flex flex-col gap-2">
+    <a href="#/" class="nav-link text-lg py-3">Home</a>
+    <a href="#/search" class="nav-link text-lg py-3">Search</a>
+    <a href="#/explore" class="nav-link text-lg py-3">Explore</a>
+    <a href="#/genres" class="nav-link text-lg py-3">Genres</a>
+    <a href="#/wishlist" class="nav-link text-lg py-3">Bookshelf</a>
+    <a href="#/dashboard" class="nav-link text-lg py-3">Dashboard</a>
+  </div>
+</div>
+
+<!-- ============ MAIN ============ -->
+<main id="app"></main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container-x">
+    <div class="grid gap-10" style="grid-template-columns: 1fr;">
+      <div class="grid gap-8" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div style="width:36px;height:36px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-family:Fraunces,serif;font-weight:700;font-size:20px;">L</div>
+            <span class="font-serif text-xl font-bold">Lumen Books</span>
+          </div>
+          <p class="muted text-sm max-w-xs">Discover, search, and curate your next great read. A modern library for curious minds.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-3 text-sm uppercase tracking-wider" style="color:var(--text-muted);">Discover</h4>
+          <ul class="list-none p-0 m-0 flex flex-col gap-2 text-sm">
+            <li><a href="#/explore" class="link-accent">Explore</a></li>
+            <li><a href="#/genres" class="link-accent">Genres</a></li>
+            <li><a href="#/search" class="link-accent">Advanced Search</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-3 text-sm uppercase tracking-wider" style="color:var(--text-muted);">Library</h4>
+          <ul class="list-none p-0 m-0 flex flex-col gap-2 text-sm">
+            <li><a href="#/wishlist" class="link-accent">My Bookshelf</a></li>
+            <li><a href="#/dashboard" class="link-accent">Reading Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-3 text-sm uppercase tracking-wider" style="color:var(--text-muted);">Stay Inspired</h4>
+          <p class="muted text-sm mb-3">Weekly picks, quiet in your inbox.</p>
+          <form class="flex gap-2" onsubmit="event.preventDefault(); showToast('Subscribed — check your inbox ✨');">
+            <input class="input flex-1" type="email" placeholder="you@domain.com" required>
+            <button class="btn btn-accent" type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="divider" style="margin:10px 0 0;"></div>
+      <div class="flex flex-wrap justify-between gap-3 text-sm subtle">
+        <span>© 2026 Lumen Books · Crafted with care for readers.</span>
+        <span>Data shown is illustrative.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<!-- ============ COMPARE BAR ============ -->
+<div class="compare-bar" id="compareBar">
+  <span id="compareCount">0 books selected</span>
+  <button class="btn btn-accent" style="padding:6px 14px;font-size:13px;" onclick="openCompare()">Compare</button>
+  <button class="btn" style="padding:6px 14px;font-size:13px;background:transparent;color:inherit;" onclick="clearCompare()">Clear</button>
+</div>
+
+<!-- ============ TOASTS ============ -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+/* =====================================================================
+   DATA
+   ===================================================================== */
+const BOOKS = [
+  { id:'b1', title:'1984', author:'George Orwell', authorId:'a1', genre:'Dystopian', tags:['classic','political','society','dark'], isbn:'9780451524935', pages:328, language:'English', publisher:'Signet Classic', year:1949, rating:4.7, ratingCount:4250000, cover:'https://covers.openlibrary.org/b/id/12084991-L.jpg', description:'In a totalitarian future where Big Brother watches all, Winston Smith dares to think forbidden thoughts and pursue truth in a world that manufactures it. A haunting masterpiece that remains one of the most urgent novels of our time.', series:null, mood:['thriller','sad'], views:89200 },
+  { id:'b2', title:'To Kill a Mockingbird', author:'Harper Lee', authorId:'a2', genre:'Literary Fiction', tags:['classic','justice','coming-of-age'], isbn:'9780061120084', pages:336, language:'English', publisher:'Harper Perennial', year:1960, rating:4.8, ratingCount:5600000, cover:'https://covers.openlibrary.org/b/id/12605987-L.jpg', description:'The unforgettable novel of a childhood in a sleepy Southern town and the crisis of conscience that shook it. Through the eyes of Scout Finch, Harper Lee explores justice, empathy, and the loss of innocence.', series:null, mood:['sad','motivational'], views:76100 },
+  { id:'b3', title:'The Great Gatsby', author:'F. Scott Fitzgerald', authorId:'a3', genre:'Literary Fiction', tags:['classic','american','romance'], isbn:'9780743273565', pages:180, language:'English', publisher:'Scribner', year:1925, rating:4.4, ratingCount:3100000, cover:'https://covers.openlibrary.org/b/id/10521801-L.jpg', description:'A portrait of the Jazz Age in all its decadence and excess. Gatsby\'s obsessive pursuit of Daisy Buchanan becomes a timeless meditation on the American dream.', series:null, mood:['romantic','sad'], views:54300 },
+  { id:'b4', title:'Pride and Prejudice', author:'Jane Austen', authorId:'a4', genre:'Romance', tags:['classic','romance','british'], isbn:'9780141439518', pages:432, language:'English', publisher:'Penguin Classics', year:1813, rating:4.6, ratingCount:3800000, cover:'https://covers.openlibrary.org/b/id/12645114-L.jpg', description:'The spirited Elizabeth Bennet navigates matters of manners, morality, and marriage in Regency England — and finds love in the most unexpected quarter.', series:null, mood:['romantic','happy'], views:62400 },
+  { id:'b5', title:'The Hobbit', author:'J.R.R. Tolkien', authorId:'a5', genre:'Fantasy', tags:['classic','adventure','epic'], isbn:'9780547928227', pages:310, language:'English', publisher:'Mariner Books', year:1937, rating:4.7, ratingCount:3500000, cover:'https://covers.openlibrary.org/b/id/14627222-L.jpg', description:'Bilbo Baggins, a respectable hobbit, is swept into an epic quest to reclaim the lost Dwarf Kingdom of Erebor from the fearsome dragon Smaug.', series:'Middle-earth', mood:['happy','motivational'], views:71200 },
+  { id:'b6', title:'Harry Potter and the Sorcerer\'s Stone', author:'J.K. Rowling', authorId:'a6', genre:'Fantasy', tags:['classic','magic','young-adult'], isbn:'9780590353427', pages:309, language:'English', publisher:'Scholastic', year:1997, rating:4.8, ratingCount:8200000, cover:'https://covers.openlibrary.org/b/id/10523055-L.jpg', description:'An orphaned boy discovers he is a wizard on his eleventh birthday and enters a world of magic, friendship, and destiny at Hogwarts School of Witchcraft and Wizardry.', series:'Harry Potter', mood:['happy','motivational'], views:120400 },
+  { id:'b7', title:'The Alchemist', author:'Paulo Coelho', authorId:'a7', genre:'Philosophy', tags:['inspirational','spiritual','journey'], isbn:'9780062315007', pages:197, language:'English', publisher:'HarperOne', year:1988, rating:4.5, ratingCount:2800000, cover:'https://covers.openlibrary.org/b/id/12812191-L.jpg', description:'A shepherd boy named Santiago travels from Spain to the Egyptian desert in search of treasure — and discovers the treasure within.', series:null, mood:['motivational','spiritual'], views:48900 },
+  { id:'b8', title:'Atomic Habits', author:'James Clear', authorId:'a8', genre:'Self-Help', tags:['productivity','business','psychology'], isbn:'9780735211292', pages:320, language:'English', publisher:'Avery', year:2018, rating:4.8, ratingCount:1900000, cover:'https://covers.openlibrary.org/b/id/12812073-L.jpg', description:'A proven framework for improving every day. James Clear reveals practical strategies to form good habits, break bad ones, and master the tiny behaviors that lead to remarkable results.', series:null, mood:['motivational','business'], views:96500 },
+  { id:'b9', title:'Deep Work', author:'Cal Newport', authorId:'a9', genre:'Self-Help', tags:['productivity','business','focus'], isbn:'9781455586691', pages:296, language:'English', publisher:'Grand Central', year:2016, rating:4.6, ratingCount:450000, cover:'https://covers.openlibrary.org/b/id/12973598-L.jpg', description:'Rules for focused success in a distracted world. Newport argues that deep work is the superpower of the 21st century — and teaches you how to cultivate it.', series:null, mood:['business','motivational'], views:38200 },
+  { id:'b10', title:'Sapiens: A Brief History of Humankind', author:'Yuval Noah Harari', authorId:'a10', genre:'History', tags:['history','science','society'], isbn:'9780062316097', pages:464, language:'English', publisher:'Harper', year:2011, rating:4.6, ratingCount:1400000, cover:'https://covers.openlibrary.org/b/id/8406786-L.jpg', description:'From a renowned historian comes a groundbreaking narrative of humanity\'s creation and evolution — how we came to dominate the world.', series:null, mood:['history','motivational'], views:52100 },
+  { id:'b11', title:'The Silent Patient', author:'Alex Michaelides', authorId:'a11', genre:'Thriller', tags:['mystery','psychological','twist'], isbn:'9781250301697', pages:339, language:'English', publisher:'Celadon Books', year:2019, rating:4.5, ratingCount:1200000, cover:'https://covers.openlibrary.org/b/id/12431221-L.jpg', description:'Alicia Berenson lived a perfect life — until she shot her husband five times in the face and never spoke another word. A psychotherapist becomes obsessed with uncovering her truth.', series:null, mood:['thriller','horror'], views:43800 },
+  { id:'b12', title:'Gone Girl', author:'Gillian Flynn', authorId:'a12', genre:'Thriller', tags:['mystery','psychological','marriage'], isbn:'9780307588371', pages:432, language:'English', publisher:'Crown', year:2012, rating:4.3, ratingCount:2100000, cover:'https://covers.openlibrary.org/b/id/10499173-L.jpg', description:'On a warm summer morning in Missouri, Nick Dunne\'s wife Amy suddenly disappears. Is Nick a killer? The truth is stranger than anyone suspects.', series:null, mood:['thriller'], views:39700 },
+  { id:'b13', title:'The Night Circus', author:'Erin Morgenstern', authorId:'a13', genre:'Fantasy', tags:['magic','romance','atmospheric'], isbn:'9780307744432', pages:387, language:'English', publisher:'Anchor', year:2011, rating:4.5, ratingCount:980000, cover:'https://covers.openlibrary.org/b/id/10499358-L.jpg', description:'A mysterious circus arrives without warning, opening only at night. Behind the scenes, two young magicians are locked in a duel that will determine their fates.', series:null, mood:['romantic','happy'], views:35400 },
+  { id:'b14', title:'Project Hail Mary', author:'Andy Weir', authorId:'a14', genre:'Science Fiction', tags:['space','science','adventure'], isbn:'9780593135204', pages:476, language:'English', publisher:'Ballantine', year:2021, rating:4.8, ratingCount:850000, cover:'https://covers.openlibrary.org/b/id/10594177-L.jpg', description:'A lone astronaut wakes up on a ship with no memory — and a mission to save humanity. A hilarious, heartfelt, and scientifically rich adventure.', series:null, mood:['happy','motivational'], views:41200 },
+  { id:'b15', title:'Dune', author:'Frank Herbert', authorId:'a15', genre:'Science Fiction', tags:['epic','classic','politics'], isbn:'9780441172719', pages:688, language:'English', publisher:'Ace', year:1965, rating:4.6, ratingCount:1200000, cover:'https://covers.openlibrary.org/b/id/11551893-L.jpg', description:'Set on the desert planet Arrakis, Dune is the story of Paul Atreides and a prophecy that will change the course of the universe forever.', series:'Dune', mood:['thriller','history'], views:47600 },
+  { id:'b16', title:'The Martian', author:'Andy Weir', authorId:'a14', genre:'Science Fiction', tags:['space','survival','science'], isbn:'9780553418026', pages:369, language:'English', publisher:'Crown', year:2011, rating:4.7, ratingCount:1100000, cover:'https://covers.openlibrary.org/b/id/8406671-L.jpg', description:'Stranded on Mars, astronaut Mark Watney must use his ingenuity and humor to survive while NASA works to bring him home.', series:null, mood:['motivational','happy'], views:38900 },
+  { id:'b17', title:'Educated', author:'Tara Westover', authorId:'a16', genre:'Memoir', tags:['memoir','inspirational','education'], isbn:'9780399590504', pages:334, language:'English', publisher:'Random House', year:2018, rating:4.7, ratingCount:1500000, cover:'https://covers.openlibrary.org/b/id/8446562-L.jpg', description:'A memoir about a young girl who, kept out of school, leaves her survivalist family and goes on to earn a PhD from Cambridge University.', series:null, mood:['motivational','sad'], views:44200 },
+  { id:'b18', title:'Becoming', author:'Michelle Obama', authorId:'a17', genre:'Memoir', tags:['memoir','inspirational','biography'], isbn:'9781524763138', pages:448, language:'English', publisher:'Crown', year:2018, rating:4.8, ratingCount:900000, cover:'https://covers.openlibrary.org/b/id/10521124-L.jpg', description:'An intimate, powerful, and inspiring memoir by the former First Lady of the United States.', series:null, mood:['motivational'], views:37600 },
+  { id:'b19', title:'The Psychology of Money', author:'Morgan Housel', authorId:'a18', genre:'Business', tags:['finance','psychology','wisdom'], isbn:'9780857197689', pages:256, language:'English', publisher:'Harriman House', year:2020, rating:4.7, ratingCount:720000, cover:'https://covers.openlibrary.org/b/id/13320689-L.jpg', description:'Timeless lessons on wealth, greed, and happiness. Housel shows that doing well with money isn\'t about what you know — it\'s about how you behave.', series:null, mood:['business','motivational'], views:51800 },
+  { id:'b20', title:'Rich Dad Poor Dad', author:'Robert Kiyosaki', authorId:'a19', genre:'Business', tags:['finance','classic','education'], isbn:'9781612680194', pages:336, language:'English', publisher:'Plata Publishing', year:1997, rating:4.5, ratingCount:1200000, cover:'https://covers.openlibrary.org/b/id/14627223-L.jpg', description:'What the rich teach their kids about money — that the poor and middle class do not.', series:null, mood:['business'], views:42900 },
+  { id:'b21', title:'Think and Grow Rich', author:'Napoleon Hill', authorId:'a20', genre:'Self-Help', tags:['classic','success','mindset'], isbn:'9781585424337', pages:238, language:'English', publisher:'TarcherPerigee', year:1937, rating:4.6, ratingCount:650000, cover:'https://covers.openlibrary.org/b/id/12524210-L.jpg', description:'The landmark bestseller that changed the way the world thinks about success — distilled from 25 years of research into the habits of the wealthy.', series:null, mood:['motivational','business'], views:33100 },
+  { id:'b22', title:'The Power of Now', author:'Eckhart Tolle', authorId:'a21', genre:'Spiritual', tags:['spiritual','mindfulness','philosophy'], isbn:'9781577314806', pages:236, language:'English', publisher:'New World Library', year:1997, rating:4.6, ratingCount:580000, cover:'https://covers.openlibrary.org/b/id/8231860-L.jpg', description:'A guide to spiritual enlightenment. Tolle invites readers to live fully in the present moment as a path to inner peace.', series:null, mood:['spiritual','motivational'], views:29800 },
+  { id:'b23', title:'Man\'s Search for Meaning', author:'Viktor E. Frankl', authorId:'a22', genre:'Philosophy', tags:['philosophy','psychology','classic'], isbn:'9780807014271', pages:184, language:'English', publisher:'Beacon Press', year:1946, rating:4.8, ratingCount:1400000, cover:'https://covers.openlibrary.org/b/id/8231857-L.jpg', description:'Psychiatrist Viktor Frankl\'s memoir of life in Nazi death camps — and his meditation on the human search for meaning in suffering.', series:null, mood:['spiritual','motivational','sad'], views:58700 },
+  { id:'b24', title:'Meditations', author:'Marcus Aurelius', authorId:'a23', genre:'Philosophy', tags:['stoic','classic','wisdom'], isbn:'9780140449334', pages:256, language:'English', publisher:'Penguin Classics', year:180, rating:4.7, ratingCount:380000, cover:'https://covers.openlibrary.org/b/id/10523632-L.jpg', description:'The private journals of the Roman emperor and Stoic philosopher — timeless reflections on duty, virtue, and the human condition.', series:null, mood:['spiritual','motivational','history'], views:31400 },
+  { id:'b25', title:'Ikigai', author:'Héctor García & Francesc Miralles', authorId:'a24', genre:'Self-Help', tags:['spiritual','happiness','japanese'], isbn:'9780143130291', pages:208, language:'English', publisher:'Penguin Books', year:2016, rating:4.4, ratingCount:520000, cover:'https://covers.openlibrary.org/b/id/10523047-L.jpg', description:'The Japanese secret to a long and happy life — uncovering the reason you wake up in the morning.', series:null, mood:['spiritual','happy','motivational'], views:27500 },
+  { id:'b26', title:'The Catcher in the Rye', author:'J.D. Salinger', authorId:'a25', genre:'Literary Fiction', tags:['classic','coming-of-age','american'], isbn:'9780316769174', pages:277, language:'English', publisher:'Little, Brown', year:1951, rating:4.1, ratingCount:2800000, cover:'https://covers.openlibrary.org/b/id/9273989-L.jpg', description:'Holden Caulfield\'s iconic journey through New York City — a timeless portrait of teenage alienation and loss of innocence.', series:null, mood:['sad'], views:41800 },
+  { id:'b27', title:'Frankenstein', author:'Mary Shelley', authorId:'a26', genre:'Horror', tags:['classic','gothic','sci-fi'], isbn:'9780141439471', pages:280, language:'English', publisher:'Penguin Classics', year:1818, rating:4.2, ratingCount:900000, cover:'https://covers.openlibrary.org/b/id/10523111-L.jpg', description:'Victor Frankenstein creates life — and unleashes a tragedy that questions the very nature of creation, responsibility, and humanity.', series:null, mood:['horror','sad'], views:28600 },
+  { id:'b28', title:'Dracula', author:'Bram Stoker', authorId:'a27', genre:'Horror', tags:['classic','gothic','vampire'], isbn:'9780141439846', pages:418, language:'English', publisher:'Penguin Classics', year:1897, rating:4.3, ratingCount:700000, cover:'https://covers.openlibrary.org/b/id/10523165-L.jpg', description:'The original vampire novel — Count Dracula\'s journey from Transylvania to England begins a chilling tale of terror and seduction.', series:null, mood:['horror','thriller'], views:25400 },
+  { id:'b29', title:'Sapiens (Graphic)', author:'Yuval Noah Harari', authorId:'a10', genre:'History', tags:['history','graphic','science'], isbn:'9780063068223', pages:248, language:'English', publisher:'Harper', year:2020, rating:4.5, ratingCount:120000, cover:'https://covers.openlibrary.org/b/id/10523189-L.jpg', description:'The graphic adaptation of the worldwide bestseller — the story of humankind brought to vivid life through illustrations.', series:null, mood:['history','happy'], views:18200 },
+  { id:'b30', title:'The Subtle Art of Not Giving a F*ck', author:'Mark Manson', authorId:'a28', genre:'Self-Help', tags:['philosophy','modern','mindset'], isbn:'9780062457714', pages:224, language:'English', publisher:'Harper', year:2016, rating:4.3, ratingCount:980000, cover:'https://covers.openlibrary.org/b/id/8573803-L.jpg', description:'A counterintuitive approach to living a good life — by caring about fewer, more important things.', series:null, mood:['motivational','happy'], views:36200 },
+  { id:'b31', title:'A Brief History of Time', author:'Stephen Hawking', authorId:'a29', genre:'Science', tags:['science','physics','classic'], isbn:'9780553380163', pages:212, language:'English', publisher:'Bantam', year:1988, rating:4.6, ratingCount:620000, cover:'https://covers.openlibrary.org/b/id/12021102-L.jpg', description:'Stephen Hawking explores the big questions — from the Big Bang to black holes — in language accessible to everyone.', series:null, mood:['history','motivational'], views:29100 },
+  { id:'b32', title:'The Kite Runner', author:'Khaled Hosseini', authorId:'a30', genre:'Literary Fiction', tags:['emotional','friendship','redemption'], isbn:'9781594631931', pages:371, language:'English', publisher:'Riverhead', year:2003, rating:4.7, ratingCount:2900000, cover:'https://covers.openlibrary.org/b/id/10521803-L.jpg', description:'The unforgettable story of Amir and Hassan — a heartbreaking tale of friendship, betrayal, and redemption set against a changing Afghanistan.', series:null, mood:['sad','motivational'], views:52800 },
+];
+
+const AUTHORS = [
+  { id:'a1', name:'George Orwell', bio:'English novelist, essayist, and critic known for lucid prose and sharp social commentary. His work remains foundational to discussions of totalitarianism, surveillance, and truth.', born:1903, died:1950, nationality:'British', expertise:['Dystopian','Political Fiction'], timeline:[{y:1903,t:'Born in Motihari, India'},{y:1934,t:'Publishes Burmese Days'},{y:1945,t:'Animal Farm published'},{y:1949,t:'1984 published'},{y:1950,t:'Dies in London'}] },
+  { id:'a2', name:'Harper Lee', bio:'American novelist best known for To Kill a Mockingbird, a landmark novel of racial injustice in the American South.', born:1926, died:2016, nationality:'American', expertise:['Literary Fiction','Southern Gothic'], timeline:[{y:1926,t:'Born in Monroeville, Alabama'},{y:1960,t:'To Kill a Mockingbird published'},{y:1961,t:'Wins Pulitzer Prize'},{y:2015,t:'Go Set a Watchman released'},{y:2016,t:'Dies at age 89'}] },
+  { id:'a3', name:'F. Scott Fitzgerald', bio:'American novelist of the Jazz Age whose works explore themes of youth, despair, and the American dream.', born:1896, died:1940, nationality:'American', expertise:['Literary Fiction','Modernism'], timeline:[{y:1896,t:'Born in Saint Paul, Minnesota'},{y:1920,t:'This Side of Paradise published'},{y:1925,t:'The Great Gatsby published'},{y:1934,t:'Tender Is the Night'},{y:1940,t:'Dies in Hollywood'}] },
+  { id:'a4', name:'Jane Austen', bio:'English novelist known for her wit, social commentary, and enduring romantic fiction about the British landed gentry.', born:1775, died:1817, nationality:'British', expertise:['Romance','Literary Fiction'], timeline:[{y:1775,t:'Born in Steventon, Hampshire'},{y:1811,t:'Sense and Sensibility'},{y:1813,t:'Pride and Prejudice'},{y:1815,t:'Emma published'},{y:1817,t:'Dies in Winchester'}] },
+  { id:'a5', name:'J.R.R. Tolkien', bio:'English writer, philologist, and university professor who created the beloved world of Middle-earth.', born:1892, died:1973, nationality:'British', expertise:['Fantasy','Epic'], timeline:[{y:1892,t:'Born in Bloemfontein'},{y:1937,t:'The Hobbit published'},{y:1954,t:'The Fellowship of the Ring'},{y:1955,t:'Return of the King'},{y:1973,t:'Dies in Bournemouth'}] },
+  { id:'a6', name:'J.K. Rowling', bio:'British author best known for creating the Harry Potter series, the best-selling book series in history.', born:1965, died:null, nationality:'British', expertise:['Fantasy','Young Adult'], timeline:[{y:1965,t:'Born in Yate, England'},{y:1997,t:'Sorcerer\'s Stone published'},{y:2007,t:'Deathly Hallows closes the series'},{y:2012,t:'The Casual Vacancy'},{y:2020,t:'The Ickabog'}] },
+  { id:'a7', name:'Paulo Coelho', bio:'Brazilian lyricist and novelist, best known for The Alchemist — one of the most translated books in history.', born:1947, died:null, nationality:'Brazilian', expertise:['Philosophy','Spiritual'], timeline:[{y:1947,t:'Born in Rio de Janeiro'},{y:1988,t:'The Alchemist published'},{y:2002,t:'Inducted into Brazilian Academy of Letters'},{y:2012,t:'Manuscript Found in Accra'}] },
+  { id:'a8', name:'James Clear', bio:'Writer and speaker focused on habits, decision-making, and continuous improvement. Author of the #1 NYT bestseller Atomic Habits.', born:1986, died:null, nationality:'American', expertise:['Self-Help','Psychology'], timeline:[{y:2012,t:'Launches jamesclear.com'},{y:2018,t:'Atomic Habits published'},{y:2024,t:'Over 15M copies sold'}] },
+  { id:'a9', name:'Cal Newport', bio:'Computer science professor at Georgetown and bestselling author on focus, productivity, and digital minimalism.', born:1982, died:null, nationality:'American', expertise:['Productivity','Technology'], timeline:[{y:2009,t:'PhD from MIT'},{y:2016,t:'Deep Work published'},{y:2019,t:'Digital Minimalism'},{y:2021,t:'A World Without Email'}] },
+  { id:'a10', name:'Yuval Noah Harari', bio:'Israeli historian and professor at the Hebrew University of Jerusalem. Author of the international bestseller Sapiens.', born:1976, died:null, nationality:'Israeli', expertise:['History','Anthropology'], timeline:[{y:1976,t:'Born in Haifa'},{y:2011,t:'Sapiens (Hebrew)'},{y:2015,t:'Homo Deus'},{y:2018,t:'21 Lessons for the 21st Century'},{y:2024,t:'Nexus'}] },
+  { id:'a11', name:'Alex Michaelides', bio:'Cyprus-born screenwriter and novelist, author of the #1 NYT bestseller The Silent Patient.', born:1977, died:null, nationality:'Cypriot-British', expertise:['Thriller','Mystery'], timeline:[{y:1977,t:'Born in Cyprus'},{y:2019,t:'The Silent Patient published'},{y:2021,t:'The Maidens'}] },
+  { id:'a12', name:'Gillian Flynn', bio:'American writer known for her dark, twisty psychological thrillers including Gone Girl and Sharp Objects.', born:1971, died:null, nationality:'American', expertise:['Thriller','Mystery'], timeline:[{y:1971,t:'Born in Kansas City'},{y:2006,t:'Sharp Objects'},{y:2009,t:'Dark Places'},{y:2012,t:'Gone Girl'}] },
+  { id:'a13', name:'Erin Morgenstern', bio:'American multimedia artist and novelist, author of the atmospheric bestseller The Night Circus.', born:1978, died:null, nationality:'American', expertise:['Fantasy','Literary Fiction'], timeline:[{y:1978,t:'Born in Marshfield, MA'},{y:2011,t:'The Night Circus'},{y:2019,t:'The Starless Sea'}] },
+  { id:'a14', name:'Andy Weir', bio:'American novelist whose debut The Martian became a worldwide bestseller and Oscar-winning film.', born:1972, died:null, nationality:'American', expertise:['Science Fiction','Hard Sci-Fi'], timeline:[{y:1972,t:'Born in Davis, CA'},{y:2011,t:'The Martian self-published'},{y:2017,t:'Artemis'},{y:2021,t:'Project Hail Mary'}] },
+  { id:'a15', name:'Frank Herbert', bio:'American science fiction author best known for the novel Dune and its five sequels.', born:1920, died:1986, nationality:'American', expertise:['Science Fiction','Epic'], timeline:[{y:1920,t:'Born in Tacoma, WA'},{y:1965,t:'Dune published'},{y:1969,t:'Dune Messiah'},{y:1976,t:'Children of Dune'},{y:1986,t:'Dies in Madison, WI'}] },
+  { id:'a16', name:'Tara Westover', bio:'American memoirist and historian. Her memoir Educated debuted at #1 on the NYT bestseller list.', born:1986, died:null, nationality:'American', expertise:['Memoir','Biography'], timeline:[{y:1986,t:'Born in Idaho'},{y:2008,t:'BA from BYU'},{y:2014,t:'PhD from Cambridge'},{y:2018,t:'Educated published'}] },
+  { id:'a17', name:'Michelle Obama', bio:'American attorney, author, and former First Lady of the United States (2009–2017).', born:1964, died:null, nationality:'American', expertise:['Memoir','Biography'], timeline:[{y:1964,t:'Born in Chicago'},{y:1988,t:'Graduates Harvard Law'},{y:2009,t:'Becomes First Lady'},{y:2018,t:'Becoming published'},{y:2022,t:'The Light We Carry'}] },
+  { id:'a18', name:'Morgan Housel', bio:'Partner at The Collaborative Fund and former columnist at The Motley Fool and Wall Street Journal.', born:1984, died:null, nationality:'American', expertise:['Finance','Psychology'], timeline:[{y:2020,t:'The Psychology of Money'},{y:2023,t:'Same as Ever'}] },
+  { id:'a19', name:'Robert Kiyosaki', bio:'American businessman and author, best known for the Rich Dad Poor Dad series.', born:1947, died:null, nationality:'American', expertise:['Finance','Self-Help'], timeline:[{y:1947,t:'Born in Hilo, Hawaii'},{y:1997,t:'Rich Dad Poor Dad'},{y:2000,t:'Cashflow Quadrant'},{y:2012,t:'Rich Dad\'s Before You Quit Your Job'}] },
+  { id:'a20', name:'Napoleon Hill', bio:'American self-help author. His Think and Grow Rich is one of the top 10 best-selling self-help books of all time.', born:1883, died:1970, nationality:'American', expertise:['Self-Help','Success'], timeline:[{y:1883,t:'Born in Pound, VA'},{y:1928,t:'The Law of Success'},{y:1937,t:'Think and Grow Rich'},{y:1970,t:'Dies in South Carolina'}] },
+  { id:'a21', name:'Eckhart Tolle', bio:'German-born spiritual teacher and author of The Power of Now and A New Earth.', born:1948, died:null, nationality:'German-Canadian', expertise:['Spiritual','Philosophy'], timeline:[{y:1948,t:'Born in Germany'},{y:1997,t:'The Power of Now'},{y:2005,t:'A New Earth'}] },
+  { id:'a22', name:'Viktor E. Frankl', bio:'Austrian neurologist, psychiatrist, and Holocaust survivor. Founder of logotherapy and existential analysis.', born:1905, died:1997, nationality:'Austrian', expertise:['Philosophy','Psychology'], timeline:[{y:1905,t:'Born in Vienna'},{y:1942,t:'Deported to concentration camps'},{y:1946,t:'Man\'s Search for Meaning'},{y:1997,t:'Dies in Vienna'}] },
+  { id:'a23', name:'Marcus Aurelius', bio:'Roman Emperor (161–180 AD) and Stoic philosopher. His Meditations are a cornerstone of Western thought.', born:121, died:180, nationality:'Roman', expertise:['Philosophy','Stoicism'], timeline:[{y:121,t:'Born in Rome'},{y:161,t:'Becomes Emperor'},{y:170,t:'Writes Meditations on campaign'},{y:180,t:'Dies in Vindobona'}] },
+  { id:'a24', name:'Héctor García & Francesc Miralles', bio:'Two authors who combined their fascination with Japanese culture to write the international bestseller Ikigai.', born:null, died:null, nationality:'Spanish', expertise:['Self-Help','Culture'], timeline:[{y:2016,t:'Ikigai published'},{y:2019,t:'The Book of Ichigo Ichie'}] },
+  { id:'a25', name:'J.D. Salinger', bio:'American writer best known for The Catcher in the Rye, one of the defining novels of youth alienation.', born:1919, died:2010, nationality:'American', expertise:['Literary Fiction'], timeline:[{y:1919,t:'Born in New York City'},{y:1951,t:'The Catcher in the Rye'},{y:1961,t:'Franny and Zooey'},{y:2010,t:'Dies in Cornish, NH'}] },
+  { id:'a26', name:'Mary Shelley', bio:'English novelist who wrote Frankenstein at just 18, pioneering science fiction and gothic literature.', born:1797, died:1851, nationality:'British', expertise:['Horror','Gothic'], timeline:[{y:1797,t:'Born in London'},{y:1818,t:'Frankenstein published'},{y:1826,t:'The Last Man'},{y:1851,t:'Dies in London'}] },
+  { id:'a27', name:'Bram Stoker', bio:'Irish author best known for his 1897 gothic horror novel Dracula.', born:1847, died:1912, nationality:'Irish', expertise:['Horror','Gothic'], timeline:[{y:1847,t:'Born in Dublin'},{y:1897,t:'Dracula published'},{y:1912,t:'Dies in London'}] },
+  { id:'a28', name:'Mark Manson', bio:'American author and blogger known for his counterintuitive approach to self-help.', born:1984, died:null, nationality:'American', expertise:['Self-Help','Philosophy'], timeline:[{y:1984,t:'Born in Austin, TX'},{y:2016,t:'The Subtle Art of Not Giving a F*ck'},{y:2019,t:'Everything Is F*cked'}] },
+  { id:'a29', name:'Stephen Hawking', bio:'English theoretical physicist, cosmologist, and author whose work reshaped our understanding of the universe.', born:1942, died:2018, nationality:'British', expertise:['Physics','Cosmology'], timeline:[{y:1942,t:'Born in Oxford'},{y:1979,t:'Lucasian Professor at Cambridge'},{y:1988,t:'A Brief History of Time'},{y:2018,t:'Dies in Cambridge'}] },
+  { id:'a30', name:'Khaled Hosseini', bio:'Afghan-American novelist and physician. His novels explore family, friendship, and the history of Afghanistan.', born:1965, died:null, nationality:'Afghan-American', expertise:['Literary Fiction'], timeline:[{y:1965,t:'Born in Kabul'},{y:2003,t:'The Kite Runner'},{y:2007,t:'A Thousand Splendid Suns'},{y:2013,t:'And the Mountains Echoed'}] },
+];
+
+const GENRES = [...new Set(BOOKS.map(b => b.genre))].sort();
+
+const QUOTES = [
+  { t:'A reader lives a thousand lives before he dies. The man who never reads lives only one.', a:'George R.R. Martin' },
+  { t:'Books are a uniquely portable magic.', a:'Stephen King' },
+  { t:'There is no friend as loyal as a book.', a:'Ernest Hemingway' },
+  { t:'The more that you read, the more things you will know. The more that you learn, the more places you\'ll go.', a:'Dr. Seuss' },
+  { t:'One must always be careful of books, and what is inside them, for words have the power to change us.', a:'Cassandra Clare' },
+];
+
+const MOODS = [
+  { id:'happy', label:'Happy', emoji:'☀️', color:'#f59e0b' },
+  { id:'motivational', label:'Motivational', emoji:'🔥', color:'#ef4444' },
+  { id:'romantic', label:'Romantic', emoji:'💗', color:'#ec4899' },
+  { id:'thriller', label:'Thriller', emoji:'🔍', color:'#6366f1' },
+  { id:'sad', label:'Sad', emoji:'🌧️', color:'#64748b' },
+  { id:'horror', label:'Horror', emoji:'👻', color:'#1f2937' },
+  { id:'business', label:'Business', emoji:'💼', color:'#0ea5e9' },
+  { id:'spiritual', label:'Spiritual', emoji:'🕉️', color:'#a855f7' },
+  { id:'history', label:'History', emoji:'📜', color:'#92400e' },
+];
+
+/* =====================================================================
+   STATE & STORAGE
+   ===================================================================== */
+const LS = {
+  get(k, d=null) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { localStorage.setItem(k, JSON.stringify(v)); },
+  del(k) { localStorage.removeItem(k); },
+};
+
+const state = {
+  theme: LS.get('lb-theme', 'light'),
+  wishlist: LS.get('lb-wishlist', []),
+  favorites: LS.get('lb-favorites', []),
+  recentlyViewed: LS.get('lb-recent', []),
+  searchHistory: LS.get('lb-search-history', []),
+  compareIds: LS.get('lb-compare', []),
+  readingStreak: LS.get('lb-streak', { count: 0, lastDate: null }),
+  filters: {},
+};
+
+function persist() {
+  LS.set('lb-theme', state.theme);
+  LS.set('lb-wishlist', state.wishlist);
+  LS.set('lb-favorites', state.favorites);
+  LS.set('lb-recent', state.recentlyViewed);
+  LS.set('lb-search-history', state.searchHistory);
+  LS.set('lb-compare', state.compareIds);
+  LS.set('lb-streak', state.readingStreak);
+}
+
+function trackVisit(id) {
+  state.recentlyViewed = [id, ...state.recentlyViewed.filter(x => x !== id)].slice(0, 20);
+  updateStreak();
+  persist();
+}
+function updateStreak() {
+  const today = new Date().toDateString();
+  if (state.readingStreak.lastDate !== today) {
+    const yest = new Date(Date.now() - 86400000).toDateString();
+    state.readingStreak.count = state.readingStreak.lastDate === yest ? state.readingStreak.count + 1 : 1;
+    state.readingStreak.lastDate = today;
+  }
+}
+function toggleWishlist(id) {
+  if (state.wishlist.includes(id)) state.wishlist = state.wishlist.filter(x => x !== id);
+  else state.wishlist.push(id);
+  persist();
+  showToast(state.wishlist.includes(id) ? 'Added to bookshelf' : 'Removed from bookshelf');
+}
+function toggleFavorite(id) {
+  if (state.favorites.includes(id)) state.favorites = state.favorites.filter(x => x !== id);
+  else state.favorites.push(id);
+  persist();
+}
+function toggleCompare(id) {
+  if (state.compareIds.includes(id)) state.compareIds = state.compareIds.filter(x => x !== id);
+  else if (state.compareIds.length < 4) state.compareIds.push(id);
+  else { showToast('Max 4 books to compare'); return; }
+  persist();
+  renderCompareBar();
+}
+function clearCompare() { state.compareIds = []; persist(); renderCompareBar(); }
+
+function renderCompareBar() {
+  const bar = document.getElementById('compareBar');
+  document.getElementById('compareCount').textContent = `${state.compareIds.length} book${state.compareIds.length!==1?'s':''} selected`;
+  bar.classList.toggle('show', state.compareIds.length > 0);
+}
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+const byId = id => BOOKS.find(b => b.id === id);
+const authorById = id => AUTHORS.find(a => a.id === id);
+
+function readingTime(pages) {
+  const minutes = Math.round(pages * 1.5); // ~40 pages/hr
+  const hours = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+  return hours > 0 ? `${hours}h ${mins}m` : `${mins}m`;
+}
+
+function stars(rating) {
+  const full = Math.floor(rating);
+  const half = rating - full >= 0.5;
+  let s = '';
+  for (let i = 0; i < full; i++) s += '★';
+  if (half) s += '½';
+  for (let i = full + (half?1:0); i < 5; i++) s += '☆';
+  return s;
+}
+
+function formatNum(n) {
+  if (n >= 1e6) return (n/1e6).toFixed(1) + 'M';
+  if (n >= 1e3) return (n/1e3).toFixed(1) + 'K';
+  return n.toString();
+}
+
+function escape(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+function highlight(text, q) {
+  if (!q) return escape(text);
+  const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'gi');
+  return escape(text).replace(re, '<mark>$1</mark>');
+}
+
+// Simple typo-tolerant similarity (Levenshtein-lite)
+function similar(a, b) {
+  a = a.toLowerCase(); b = b.toLowerCase();
+  if (a === b) return 0;
+  if (a.includes(b) || b.includes(a)) return 1;
+  // quick character overlap
+  const setA = new Set(a), setB = new Set(b);
+  let overlap = 0; setA.forEach(c => setB.has(c) && overlap++);
+  const ratio = overlap / Math.max(setA.size, setB.size);
+  return ratio > 0.6 ? 2 : 99;
+}
+
+/* =====================================================================
+   RECOMMENDATIONS
+   ===================================================================== */
+function similarBooks(book, n=6) {
+  return BOOKS.filter(b => b.id !== book.id)
+    .map(b => {
+      let score = 0;
+      if (b.authorId === book.authorId) score += 5;
+      if (b.genre === book.genre) score += 3;
+      if (b.series && b.series === book.series) score += 4;
+      const tagOverlap = b.tags.filter(t => book.tags.includes(t)).length;
+      score += tagOverlap * 1.5;
+      const moodOverlap = b.mood.filter(m => book.mood.includes(m)).length;
+      score += moodOverlap;
+      return { book: b, score };
+    })
+    .sort((a,b) => b.score - a.score || b.book.rating - a.book.rating)
+    .slice(0, n)
+    .map(x => x.book);
+}
+
+function similarAuthors(author, n=4) {
+  return AUTHORS.filter(a => a.id !== author.id)
+    .map(a => {
+      const overlap = a.expertise.filter(e => author.expertise.includes(e)).length;
+      return { author: a, score: overlap };
+    })
+    .sort((a,b) => b.score - a.score)
+    .slice(0, n)
+    .map(x => x.author);
+}
+
+function booksByAuthor(authorId) { return BOOKS.filter(b => b.authorId === authorId); }
+function booksByGenre(genre) { return BOOKS.filter(b => b.genre === genre); }
+
+/* =====================================================================
+   RENDER PRIMITIVES
+   ===================================================================== */
+function bookCardHTML(b, opts={}) {
+  const inWish = state.wishlist.includes(b.id);
+  const inFav = state.favorites.includes(b.id);
+  const inCmp = state.compareIds.includes(b.id);
+  return `
+    <article class="book-card" data-book-id="${b.id}">
+      <div class="book-cover-wrap">
+        <img loading="lazy" src="${b.cover}" alt="${escape(b.title)}" onerror="this.src='https://via.placeholder.com/400x600/2a2522/f2eee8?text=${encodeURIComponent(b.title)}'">
+        <div style="position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:4px;">
+          <button class="btn-icon" style="width:30px;height:30px;background:rgba(255,255,255,.9);" title="Wishlist" onclick="event.stopPropagation();toggleWishlist('${b.id}');rerenderIcons('${b.id}');">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="${inWish?'var(--accent)':'none'}" stroke="var(--accent)" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="book-card-body">
+        <div class="book-title">${escape(b.title)}</div>
+        <div class="book-author">${escape(b.author)}</div>
+        <div class="book-meta">
+          <span class="stars">${stars(b.rating)}</span>
+          <span>${b.rating.toFixed(1)}</span>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function rerenderIcons(id) {
+  // quick re-render of all cards with that id
+  document.querySelectorAll(`[data-book-id="${id}"]`).forEach(el => {
+    const b = byId(id); if (!b) return;
+    el.outerHTML = bookCardHTML(b);
+  });
+}
+
+/* =====================================================================
+   ROUTER
+   ===================================================================== */
+function parseRoute() {
+  const h = location.hash.replace(/^#/, '') || '/';
+  const [path, queryStr] = h.split('?');
+  const parts = path.split('/').filter(Boolean);
+  const query = {};
+  if (queryStr) queryStr.split('&').forEach(kv => { const [k,v] = kv.split('='); query[decodeURIComponent(k)] = decodeURIComponent(v||''); });
+  return { path, parts, query };
+}
+
+function navigate(hash) {
+  if (location.hash === hash) route();
+  else location.hash = hash;
+}
+
+function route() {
+  const { path, parts, query } = parseRoute();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+
+  // update nav active state
+  document.querySelectorAll('.nav-link').forEach(l => {
+    const r = l.dataset.route;
+    l.classList.toggle('active', r === path || (r === '/' && path === ''));
+  });
+
+  const app = document.getElementById('app');
+
+  if (path === '' || path === '/') return app.innerHTML = renderHome();
+  if (path === '/search') return app.innerHTML = renderSearch(query);
+  if (parts[0] === 'book') return app.innerHTML = renderBook(parts[1]);
+  if (parts[0] === 'author') return app.innerHTML = renderAuthor(parts[1]);
+  if (path === '/genres' || parts[0] === 'genre') return app.innerHTML = parts[1] ? renderGenrePage(parts[1]) : renderAllGenres();
+  if (path === '/explore') return app.innerHTML = renderExplore();
+  if (path === '/wishlist') return app.innerHTML = renderWishlist();
+  if (path === '/dashboard') return app.innerHTML = renderDashboard();
+  if (path === '/mood') return app.innerHTML = renderMood(query.mood);
+
+  app.innerHTML = `<div class="container-x empty-state"><h2>Page not found</h2><p class="muted">Try starting from <a href="#/" class="link-accent">home</a>.</p></div>`;
+}
+
+window.addEventListener('hashchange', route);
+
+/* =====================================================================
+   PAGES
+   ===================================================================== */
+
+/* ---------- HOME ---------- */
+function renderHome() {
+  const featured = [...BOOKS].sort((a,b)=>b.ratingCount-a.ratingCount).slice(0,8);
+  const trending = [...BOOKS].sort((a,b)=>b.views-a.views).slice(0,10);
+  const popular = [...BOOKS].sort((a,b)=>b.ratingCount-a.ratingCount).slice(0,10);
+  const topRated = [...BOOKS].sort((a,b)=>b.rating-a.rating).slice(0,10);
+  const newArrivals = [...BOOKS].sort((a,b)=>b.year-a.year).slice(-10).reverse();
+  const quote = QUOTES[Math.floor(Date.now()/(1000*60*60*24)) % QUOTES.length];
+  const spotlight = AUTHORS.filter(a => booksByAuthor(a.id).length > 0).sort(()=>0.5-Math.random()).slice(0,5);
+  const series = [...new Set(BOOKS.filter(b=>b.series).map(b=>b.series))];
+
+  return `
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container-x text-center">
+        <span class="pill pill-accent">✦ Over ${BOOKS.length} curated titles</span>
+        <h1 class="font-serif" style="font-size:clamp(38px, 6vw, 68px); font-weight:700; line-height:1.05; margin:18px 0 16px; letter-spacing:-0.025em;">
+          Stories that move you.<br><span style="color:var(--accent);">Ideas that stay.</span>
+        </h1>
+        <p class="muted" style="font-size:18px; max-width:640px; margin:0 auto;">
+          Search thousands of titles, discover hidden gems, and build a bookshelf you love.
+        </p>
+
+        <div class="search-wrap">
+          <div class="search-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-subtle);flex-shrink:0;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="heroSearch" type="text" placeholder="Search by title, author, ISBN, genre…" autocomplete="off">
+            <button class="btn btn-accent" onclick="doHeroSearch()">Search</button>
+          </div>
+          <div class="suggestions" id="heroSuggestions"></div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 justify-center mt-6">
+          ${MOODS.map(m => `<a href="#/mood?mood=${m.id}" class="chip" style="border-color:transparent;">${m.emoji} ${m.label}</a>`).join('')}
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED -->
+    <section>
+      <div class="container-x">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Featured this week</h2>
+            <p class="section-sub">Hand-picked by our editorial team.</p>
+          </div>
+          <a href="#/explore" class="link-accent">View all →</a>
+        </div>
+        <div class="carousel">${featured.map(bookCardHTML).join('')}</div>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section style="padding:0;">
+      <div class="container-x">
+        <div class="quote-card">
+          <div class="quote-text">"${quote.t}"</div>
+          <div class="quote-author">— ${quote.a}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRENDING -->
+    <section>
+      <div class="container-x">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Trending now 🔥</h2>
+            <p class="section-sub">What readers are clicking this week.</p>
+          </div>
+        </div>
+        <div class="carousel">${trending.map(bookCardHTML).join('')}</div>
+      </div>
+    </section>
+
+    <!-- GENRES -->
+    <section>
+      <div class="container-x">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Browse by genre</h2>
+            <p class="section-sub">Find your next favorite in every category.</p>
+          </div>
+          <a href="#/genres" class="link-accent">All genres →</a>
+        </div>
+        <div class="grid-genres">
+          ${GENRES.slice(0, 12).map(g => {
+            const count = booksByGenre(g).length;
+            return `<a href="#/genre/${encodeURIComponent(g)}" class="genre-card" style="text-decoration:none;color:inherit;">
+              <div style="font-size:28px; margin-bottom:10px;">${genreIcon(g)}</div>
+              <div style="font-weight:600; font-size:15px;">${g}</div>
+              <div class="subtle">${count} book${count!==1?'s':''}</div>
+            </a>`;
+          }).join('')}
+        </div>
+      </div>
+    </section>
+
+    <!-- POPULAR -->
+    <section>
+      <div class="container-x">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Popular picks</h2>
+            <p class="section-sub">Loved by millions of readers worldwide.</p>
+          </div>
+        </div>
+        <div class="carousel">${popular.map(bookCardHTML).join('')}</div>
+      </div>
+    </section>
+
+    <!-- AUTHOR SPOTLIGHT -->
+    <section>
+      <div class="container-x">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Author spotlight</h2>
+            <p class="section-sub">Dive deeper into the minds behind the books.</p>
+          </div>
+        </div>
+        <div class="grid-authors">
+          ${spotlight.map(a => `
+            <a href="#/author/${a.id}" class="author-card" style="text-decoration:none;color:inherit;">
+              <div class="author-avatar">${a.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
+              <div style="font-weight:600;">${a.name}</div>
+              <div class="subtle">${booksByAuthor(a.id).length} books · ${a.expertise[0]||''}</div>
+            </a>
+          `).join('')}
+        </div>
+      </div>
+    </section>
+
+    <!-- TOP RATED -->
+    <section>
+      <div class="container-x">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Top rated</h2>
+            <p class="section-sub">Critically acclaimed and reader-approved.</p>
+          </div>
+        </div>
+        <div class="carousel">${topRated.map(bookCardHTML).join('')}</div>
+      </div>
+    </section>
+
+    ${series.length ? `
+    <!-- SERIES -->
+    <section>
+      <div class="container-x">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Book series</h2>
+            <p class="section-sub">Stories that span worlds and years.</p>
+          </div>
+        </div>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
+          ${series.map(s => {
+            const items = BOOKS.filter(b => b.series === s);
+            const avg = (items.reduce((a,b)=>a+b.rating,0)/items.length).toFixed(1);
+            return `<div class="stat-card">
+              <div style="font-family:Fraunces,serif;font-size:20px;font-weight:700;">${s}</div>
+              <div class="subtle" style="margin:4px 0 12px;">${items.length} book${items.length!==1?'s':''} · ★ ${avg}</div>
+              <div style="display:flex;gap:-6px;margin-bottom:12px;">
+                ${items.slice(0,4).map(b => `<img src="${b.cover}" style="width:40px;height:60px;object-fit:cover;border-radius:4px;border:2px solid var(--bg-alt);margin-left:-6px;" onerror="this.style.display='none'">`).join('')}
+              </div>
+              <a href="#/book/${items[0].id}" class="link-accent text-sm">Start the series →</a>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </section>` : ''}
+
+    <!-- NEW ARRIVALS -->
+    <section>
+      <div class="container-x">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">New arrivals</h2>
+            <p class="section-sub">Recently added to the library.</p>
+          </div>
+        </div>
+        <div class="carousel">${newArrivals.map(bookCardHTML).join('')}</div>
+      </div>
+    </section>
+  `;
+}
+
+function genreIcon(g) {
+  const map = {
+    'Dystopian':'🌆','Literary Fiction':'📖','Romance':'💕','Fantasy':'🐉','Philosophy':'🤔',
+    'Self-Help':'🌱','History':'📜','Thriller':'🔍','Science Fiction':'🚀','Memoir':'✒️',
+    'Business':'💼','Spiritual':'🕉️','Horror':'👻','Science':'🔬'
+  };
+  return map[g] || '📚';
+}
+
+/* ---------- SEARCH ---------- */
+function renderSearch(query) {
+  const q = query.q || '';
+  const genre = query.genre || '';
+  const author = query.author || '';
+  const sortBy = query.sort || 'relevance';
+  const mood = query.mood || '';
+  const minRating = parseFloat(query.minRating) || 0;
+  const yearFrom = parseInt(query.yearFrom) || 0;
+  const yearTo = parseInt(query.yearTo) || 9999;
+
+  let results = [...BOOKS];
+
+  if (q) {
+    results = results.map(b => {
+      const score = [b.title, b.author, b.genre, b.isbn, ...b.tags, b.publisher]
+        .map(f => similar(String(f), q))
+        .reduce((min,v) => Math.min(min,v), 99);
+      return { b, score };
+    }).filter(x => x.score < 5).sort((a,b) => a.score - b.score);
+    results = results.map(x => x.b);
+  }
+  if (genre) results = results.filter(b => b.genre === genre);
+  if (author) results = results.filter(b => b.author.toLowerCase().includes(author.toLowerCase()));
+  if (mood) results = results.filter(b => b.mood.includes(mood));
+  if (minRating) results = results.filter(b => b.rating >= minRating);
+  results = results.filter(b => b.year >= yearFrom && b.year <= yearTo);
+
+  if (sortBy === 'rating') results.sort((a,b)=>b.rating-a.rating);
+  else if (sortBy === 'newest') results.sort((a,b)=>b.year-a.year);
+  else if (sortBy === 'popularity') results.sort((a,b)=>b.views-a.views);
+
+  // Save to history
+  if (q && !state.searchHistory.includes(q)) {
+    state.searchHistory = [q, ...state.searchHistory.filter(h => h !== q)].slice(0, 8);
+    persist();
+  }
+
+  // Typo suggestion
+  let suggestion = null;
+  if (q && results.length === 0) {
+    const candidates = [...new Set(BOOKS.flatMap(b => [b.title, b.author]))];
+    const best = candidates.map(c => ({c, d: similar(c, q)})).sort((a,b)=>a.d-b.d)[0];
+    if (best && best.d < 3) suggestion = best.c;
+  }
+
+  return `
+    <section style="padding:40px 0 0;">
+      <div class="container-x">
+        <h1 class="font-serif" style="font-size:36px;font-weight:700;margin-bottom:6px;">${q ? `Results for "${escape(q)}"` : 'Advanced Search'}</h1>
+        <p class="muted">${results.length} book${results.length!==1?'s':''} found</p>
+
+        <div class="search-wrap" style="max-width:none;margin-top:24px;">
+          <div class="search-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-subtle);flex-shrink:0;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="searchInput" type="text" placeholder="Search by title, author, ISBN, keyword…" value="${escape(q)}" autocomplete="off">
+            <button class="btn btn-accent" onclick="doSearchFromInput()">Search</button>
+          </div>
+          <div class="suggestions" id="searchSuggestions"></div>
+        </div>
+
+        <div class="filter-panel" style="margin-top:20px;">
+          <div class="grid gap-3" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));">
+            <div class="field">
+              <label>Genre</label>
+              <select class="select" id="filterGenre" onchange="applyFilters()">
+                <option value="">All genres</option>
+                ${GENRES.map(g => `<option value="${g}" ${genre===g?'selected':''}>${g}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label>Author</label>
+              <input class="input" id="filterAuthor" placeholder="Author name" value="${escape(author)}" oninput="applyFiltersDebounced()">
+            </div>
+            <div class="field">
+              <label>Min Rating</label>
+              <select class="select" id="filterRating" onchange="applyFilters()">
+                <option value="0" ${!minRating?'selected':''}>Any</option>
+                <option value="4" ${minRating===4?'selected':''}>4★ & up</option>
+                <option value="4.5" ${minRating===4.5?'selected':''}>4.5★ & up</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Year From</label>
+              <input class="input" type="number" id="filterYearFrom" placeholder="Any" value="${yearFrom||''}" oninput="applyFiltersDebounced()">
+            </div>
+            <div class="field">
+              <label>Year To</label>
+              <input class="input" type="number" id="filterYearTo" placeholder="Any" value="${yearTo===9999?'':yearTo}" oninput="applyFiltersDebounced()">
+            </div>
+            <div class="field">
+              <label>Sort by</label>
+              <select class="select" id="filterSort" onchange="applyFilters()">
+                <option value="relevance" ${sortBy==='relevance'?'selected':''}>Relevance</option>
+                <option value="rating" ${sortBy==='rating'?'selected':''}>Rating</option>
+                <option value="newest" ${sortBy==='newest'?'selected':''}>Newest</option>
+                <option value="popularity" ${sortBy==='popularity'?'selected':''}>Popularity</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <div class="subtle" style="margin-bottom:8px;">Mood</div>
+            <div class="filter-row">
+              <span class="chip ${!mood?'active':''}" onclick="setMood('')">All</span>
+              ${MOODS.map(m => `<span class="chip ${mood===m.id?'active':''}" onclick="setMood('${m.id}')">${m.emoji} ${m.label}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        ${suggestion ? `<div class="pill pill-accent" style="margin-bottom:16px;">Did you mean <a href="#/search?q=${encodeURIComponent(suggestion)}" style="color:inherit;font-weight:700;">${escape(suggestion)}</a>?</div>` : ''}
+
+        ${state.searchHistory.length && !q ? `
+        <div style="margin-bottom:24px;">
+          <div class="subtle" style="margin-bottom:8px;">Recent searches</div>
+          <div class="flex flex-wrap gap-2">
+            ${state.searchHistory.map(h => `<a href="#/search?q=${encodeURIComponent(h)}" class="chip" style="text-decoration:none;color:inherit;">🕘 ${escape(h)}</a>`).join('')}
+          </div>
+        </div>` : ''}
+
+        ${results.length === 0 ? `
+          <div class="empty-state">
+            <div class="empty-state-icon">🔍</div>
+            <h3>No books match your search</h3>
+            <p class="muted">Try broader keywords or remove some filters.</p>
+          </div>
+        ` : `<div class="grid-books">${results.map(bookCardHTML).join('')}</div>`}
+      </div>
+    </section>
+  `;
+}
+
+/* ---------- BOOK DETAIL ---------- */
+function renderBook(id) {
+  const b = byId(id);
+  if (!b) return `<div class="container-x empty-state"><h2>Book not found</h2><a href="#/" class="link-accent">Back to home</a></div>`;
+
+  trackVisit(id);
+  const author = authorById(b.authorId);
+  const similar = similarBooks(b, 8);
+  const bySameAuthor = booksByAuthor(b.authorId).filter(x => x.id !== b.id);
+  const inWish = state.wishlist.includes(b.id);
+  const inFav = state.favorites.includes(b.id);
+  const seriesBooks = b.series ? BOOKS.filter(x => x.series === b.series) : [];
+
+  return `
+    <section style="padding:40px 0 0;">
+      <div class="container-x">
+        <a href="#/" class="link-accent text-sm" style="display:inline-flex;align-items:center;gap:6px;margin-bottom:20px;">← Back</a>
+
+        <div class="book-hero">
+          <div>
+            <img src="${b.cover}" class="detail-cover" alt="${escape(b.title)}" onerror="this.src='https://via.placeholder.com/600x900/2a2522/f2eee8?text=${encodeURIComponent(b.title)}'">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;max-width:300px;margin-left:auto;margin-right:auto;" class="md:ml-0 md:mr-0">
+              <button class="btn ${inWish?'btn-accent':'btn-ghost'}" onclick="toggleWishlist('${b.id}');route();" style="flex:1;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="${inWish?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                ${inWish ? 'On Shelf' : 'Save to Shelf'}
+              </button>
+              <button class="btn ${inFav?'btn-accent':'btn-ghost'}" onclick="toggleFavorite('${b.id}');route();" style="flex:1;">
+                ♥ ${inFav ? 'Favorited' : 'Favorite'}
+              </button>
+              <button class="btn btn-ghost" onclick="toggleCompare('${b.id}');" style="flex:1;">
+                ${state.compareIds.includes(b.id) ? '✓ Compare' : '⇄ Compare'}
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <a href="#/genre/${encodeURIComponent(b.genre)}" class="pill pill-accent" style="text-decoration:none;color:inherit;">${b.genre}</a>
+              ${b.tags.slice(0,3).map(t => `<span class="pill">${t}</span>`).join('')}
+            </div>
+            <h1 class="font-serif" style="font-size:clamp(30px, 4vw, 44px);font-weight:700;line-height:1.1;margin:0 0 10px;">${escape(b.title)}</h1>
+            <div style="font-size:17px;margin-bottom:16px;">
+              by <a href="#/author/${b.authorId}" class="link-accent" style="font-weight:600;">${escape(b.author)}</a>
+            </div>
+
+            <div class="flex items-center gap-4 flex-wrap mb-5">
+              <div class="rating-inline"><span class="stars" style="font-size:16px;">${stars(b.rating)}</span><strong style="color:var(--text);font-size:16px;">${b.rating.toFixed(1)}</strong><span>(${formatNum(b.ratingCount)} ratings)</span></div>
+              <span class="pill pill-gold">📖 ${readingTime(b.pages)} read</span>
+            </div>
+
+            <div class="grid gap-3" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:24px;">
+              ${[
+                ['Pages', b.pages],
+                ['Language', b.language],
+                ['Year', b.year],
+                ['ISBN', b.isbn],
+                ['Publisher', b.publisher],
+                ['Series', b.series || '—'],
+              ].map(([k,v]) => `<div class="stat-card" style="padding:14px;">
+                <div class="subtle" style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;">${k}</div>
+                <div style="font-weight:600;font-size:14px;margin-top:4px;">${escape(String(v))}</div>
+              </div>`).join('')}
+            </div>
+
+            <h3 style="font-weight:600;font-size:15px;margin:24px 0 8px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);">About this book</h3>
+            <p style="font-size:16px;line-height:1.75;color:var(--text-muted);">${escape(b.description)}</p>
+
+            ${seriesBooks.length > 1 ? `
+            <div style="margin-top:32px;">
+              <h3 class="font-serif" style="font-size:22px;font-weight:700;margin-bottom:14px;">📚 Part of the ${b.series} series</h3>
+              <div class="carousel">${seriesBooks.map(bookCardHTML).join('')}</div>
+            </div>` : ''}
+          </div>
+        </div>
+
+        ${similar.length ? `
+        <section style="padding:40px 0;">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Similar books</h2>
+              <p class="section-sub">If you enjoyed ${escape(b.title)}, try these.</p>
+            </div>
+          </div>
+          <div class="carousel">${similar.map(bookCardHTML).join('')}</div>
+        </section>` : ''}
+
+        ${bySameAuthor.length ? `
+        <section style="padding:0 0 40px;">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">More by ${escape(b.author)}</h2>
+            </div>
+            <a href="#/author/${b.authorId}" class="link-accent">See author profile →</a>
+          </div>
+          <div class="carousel">${bySameAuthor.map(bookCardHTML).join('')}</div>
+        </section>` : ''}
+
+        ${similar.length > 3 ? `
+        <section style="padding:0 0 40px;">
+          <div class="section-head">
+            <div><h2 class="section-title">People also viewed</h2></div>
+          </div>
+          <div class="grid-books">${similar.slice(0,5).map(bookCardHTML).join('')}</div>
+        </section>` : ''}
+      </div>
+    </section>
+  `;
+}
+
+/* ---------- AUTHOR ---------- */
+function renderAuthor(id) {
+  const a = authorById(id);
+  if (!a) return `<div class="container-x empty-state"><h2>Author not found</h2><a href="#/" class="link-accent">Back to home</a></div>`;
+  const books = booksByAuthor(a.id);
+  const similar = similarAuthors(a, 4);
+
+  return `
+    <section style="padding:40px 0;">
+      <div class="container-x">
+        <a href="#/" class="link-accent text-sm" style="display:inline-flex;align-items:center;gap:6px;margin-bottom:20px;">← Back</a>
+
+        <div class="grid gap-10" style="grid-template-columns:1fr;align-items:start;">
+          <div class="text-center" style="display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;text-align:left;">
+            <div class="author-avatar" style="width:140px;height:140px;font-size:48px;margin:0;">${a.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
+            <div>
+              <div class="flex gap-2 flex-wrap mb-2">
+                ${a.expertise.map(e => `<span class="pill pill-accent">${e}</span>`).join('')}
+              </div>
+              <h1 class="font-serif" style="font-size:clamp(28px,4vw,40px);font-weight:700;margin:0 0 6px;">${a.name}</h1>
+              <div class="muted" style="font-size:14px;">${a.nationality}${a.born?` · ${a.born}${a.died?`–${a.died}`:' – present'}`:''}</div>
+              <p style="margin-top:14px;line-height:1.7;color:var(--text-muted);">${a.bio}</p>
+            </div>
+          </div>
+
+          ${a.timeline ? `
+          <div>
+            <h2 class="font-serif" style="font-size:24px;font-weight:700;margin-bottom:20px;">Timeline</h2>
+            <div class="timeline">
+              ${a.timeline.map(t => `<div class="timeline-item">
+                <div class="timeline-year">${t.y}</div>
+                <div class="muted" style="font-size:15px;">${t.t}</div>
+              </div>`).join('')}
+            </div>
+          </div>` : ''}
+
+          <div>
+            <div class="section-head"><div><h2 class="section-title">Books by ${a.name.split(' ')[0]}</h2></div></div>
+            <div class="grid-books">${books.map(bookCardHTML).join('')}</div>
+          </div>
+
+          ${similar.length ? `
+          <div>
+            <div class="section-head"><div><h2 class="section-title">Similar authors</h2></div></div>
+            <div class="grid-authors">
+              ${similar.map(sa => `<a href="#/author/${sa.id}" class="author-card" style="text-decoration:none;color:inherit;">
+                <div class="author-avatar">${sa.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
+                <div style="font-weight:600;">${sa.name}</div>
+                <div class="subtle">${sa.expertise[0]||''}</div>
+              </a>`).join('')}
+            </div>
+          </div>` : ''}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+/* ---------- GENRES ---------- */
+function renderAllGenres() {
+  return `
+    <section style="padding:40px 0;">
+      <div class="container-x">
+        <h1 class="font-serif" style="font-size:clamp(30px,4vw,42px);font-weight:700;">All Genres</h1>
+        <p class="muted" style="margin-bottom:32px;">Explore the library by category.</p>
+        <div class="grid-genres">
+          ${GENRES.map(g => {
+            const count = booksByGenre(g).length;
+            return `<a href="#/genre/${encodeURIComponent(g)}" class="genre-card" style="text-decoration:none;color:inherit;">
+              <div style="font-size:34px;margin-bottom:10px;">${genreIcon(g)}</div>
+              <div style="font-weight:600;font-size:17px;">${g}</div>
+              <div class="subtle">${count} books</div>
+            </a>`;
+          }).join('')}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderGenrePage(genre) {
+  const books = booksByGenre(genre);
+  const popular = [...books].sort((a,b)=>b.ratingCount-a.ratingCount).slice(0,8);
+  const trending = [...books].sort((a,b)=>b.views-a.views).slice(0,8);
+  const topAuthors = [...new Map(books.map(b => [b.authorId, authorById(b.authorId)])).values()].slice(0,5);
+
+  return `
+    <section style="padding:40px 0;">
+      <div class="container-x">
+        <a href="#/genres" class="link-accent text-sm" style="display:inline-flex;align-items:center;gap:6px;margin-bottom:20px;">← All genres</a>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px;">
+          <div style="font-size:52px;">${genreIcon(genre)}</div>
+          <div>
+            <h1 class="font-serif" style="font-size:clamp(30px,4vw,42px);font-weight:700;margin:0;">${escape(genre)}</h1>
+            <p class="muted">${books.length} books in this genre</p>
+          </div>
+        </div>
+
+        <section style="padding:32px 0 0;">
+          <div class="section-head"><div><h2 class="section-title">Popular in ${escape(genre)}</h2></div></div>
+          <div class="grid-books">${popular.map(bookCardHTML).join('')}</div>
+        </section>
+
+        <section>
+          <div class="section-head"><div><h2 class="section-title">Trending</h2></div></div>
+          <div class="carousel">${trending.map(bookCardHTML).join('')}</div>
+        </section>
+
+        ${topAuthors.length ? `
+        <section>
+          <div class="section-head"><div><h2 class="section-title">Popular authors</h2></div></div>
+          <div class="grid-authors">
+            ${topAuthors.map(a => a ? `<a href="#/author/${a.id}" class="author-card" style="text-decoration:none;color:inherit;">
+              <div class="author-avatar">${a.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
+              <div style="font-weight:600;">${a.name}</div>
+              <div class="subtle">${booksByAuthor(a.id).filter(b=>b.genre===genre).length} ${genre} books</div>
+            </a>` : '').join('')}
+          </div>
+        </section>` : ''}
+      </div>
+    </section>
+  `;
+}
+
+/* ---------- EXPLORE ---------- */
+function renderExplore() {
+  const trendingToday = [...BOOKS].sort((a,b)=>b.views-a.views).slice(0,8);
+  const trendingWeek = [...BOOKS].sort(()=>0.5-Math.random()).slice(0,8);
+  const mostViewed = [...BOOKS].sort((a,b)=>b.views-a.views).slice(0,10);
+  const mostLiked = [...BOOKS].sort((a,b)=>b.rating-a.rating).slice(0,10);
+  const recent = state.recentlyViewed.map(byId).filter(Boolean);
+  const staffPicks = [BOOKS[1], BOOKS[7], BOOKS[13], BOOKS[18], BOOKS[22]];
+  const hiddenGems = [...BOOKS].sort((a,b)=>a.ratingCount-b.ratingCount).filter(b=>b.rating>=4.5).slice(0,8);
+  const recommended = recent.length
+    ? similarBooks(recent[0], 8)
+    : [...BOOKS].sort((a,b)=>b.rating-a.rating).slice(0,8);
+
+  return `
+    <section style="padding:40px 0 0;">
+      <div class="container-x">
+        <h1 class="font-serif" style="font-size:clamp(30px,4vw,42px);font-weight:700;margin-bottom:6px;">Explore</h1>
+        <p class="muted">Curated collections, trending titles, and picks just for you.</p>
+
+        <div style="margin-top:28px;">
+          <div class="section-head"><div><h2 class="section-title">🔥 Trending today</h2><p class="section-sub">Most viewed in the last 24 hours.</p></div></div>
+          <div class="grid-books">${trendingToday.map(bookCardHTML).join('')}</div>
+        </div>
+
+        <section>
+          <div class="section-head"><div><h2 class="section-title">📈 Trending this week</h2></div></div>
+          <div class="carousel">${trendingWeek.map(bookCardHTML).join('')}</div>
+        </section>
+
+        <section>
+          <div class="section-head"><div><h2 class="section-title">👀 Most viewed</h2></div></div>
+          <div class="carousel">${mostViewed.map(bookCardHTML).join('')}</div>
+        </section>
+
+        <section>
+          <div class="section-head"><div><h2 class="section-title">❤️ Most liked</h2></div></div>
+          <div class="carousel">${mostLiked.map(bookCardHTML).join('')}</div>
+        </section>
+
+        ${recent.length ? `
+        <section>
+          <div class="section-head"><div><h2 class="section-title">🕘 Recently searched</h2></div></div>
+          <div class="carousel">${recent.map(bookCardHTML).join('')}</div>
+        </section>` : ''}
+
+        <section>
+          <div class="section-head"><div><h2 class="section-title">✨ Recommended for you</h2><p class="section-sub">Based on your recent reading.</p></div></div>
+          <div class="grid-books">${recommended.map(bookCardHTML).join('')}</div>
+        </section>
+
+        <section>
+          <div class="section-head"><div><h2 class="section-title">🌟 Staff picks</h2></div></div>
+          <div class="grid-books">${staffPicks.map(bookCardHTML).join('')}</div>
+        </section>
+
+        <section>
+          <div class="section-head"><div><h2 class="section-title">💎 Hidden gems</h2><p class="section-sub">Underrated titles with stellar ratings.</p></div></div>
+          <div class="grid-books">${hiddenGems.map(bookCardHTML).join('')}</div>
+        </section>
+      </div>
+    </section>
+  `;
+}
+
+/* ---------- WISHLIST ---------- */
+function renderWishlist() {
+  const books = state.wishlist.map(byId).filter(Boolean);
+  const genreCounts = {};
+  books.forEach(b => { genreCounts[b.genre] = (genreCounts[b.genre]||0) + 1; });
+
+  return `
+    <section style="padding:40px 0;">
+      <div class="container-x">
+        <h1 class="font-serif" style="font-size:clamp(30px,4vw,42px);font-weight:700;margin-bottom:6px;">My Bookshelf</h1>
+        <p class="muted">${books.length} book${books.length!==1?'s':''} saved · Your personal collection.</p>
+
+        ${books.length === 0 ? `
+          <div class="empty-state">
+            <div class="empty-state-icon">📚</div>
+            <h3>Your bookshelf is empty</h3>
+            <p class="muted">Start saving books you'd like to read later.</p>
+            <a href="#/explore" class="btn btn-accent" style="margin-top:20px;">Explore books</a>
+          </div>
+        ` : `
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:24px 0;">
+            <div class="stat-card"><div class="subtle" style="font-size:11px;text-transform:uppercase;">Total Books</div><div class="stat-num">${books.length}</div></div>
+            <div class="stat-card"><div class="subtle" style="font-size:11px;text-transform:uppercase;">Total Pages</div><div class="stat-num">${books.reduce((a,b)=>a+b.pages,0).toLocaleString()}</div></div>
+            <div class="stat-card"><div class="subtle" style="font-size:11px;text-transform:uppercase;">Avg Rating</div><div class="stat-num">${(books.reduce((a,b)=>a+b.rating,0)/books.length).toFixed(1)}</div></div>
+            <div class="stat-card"><div class="subtle" style="font-size:11px;text-transform:uppercase;">Est. Reading</div><div class="stat-num" style="font-size:28px;">${readingTime(books.reduce((a,b)=>a+b.pages,0))}</div></div>
+          </div>
+
+          ${Object.keys(genreCounts).length ? `
+          <div style="margin:20px 0 32px;">
+            <div class="subtle" style="margin-bottom:10px;">Genre breakdown</div>
+            ${Object.entries(genreCounts).sort((a,b)=>b[1]-a[1]).map(([g,c]) => `
+              <div style="margin-bottom:10px;">
+                <div class="flex justify-between text-sm mb-1"><span>${g}</span><span class="muted">${c} book${c!==1?'s':''}</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width:${(c/books.length)*100}%;"></div></div>
+              </div>
+            `).join('')}
+          </div>` : ''}
+
+          <div class="grid-books">${books.map(bookCardHTML).join('')}</div>
+        `}
+      </div>
+    </section>
+  `;
+}
+
+/* ---------- DASHBOARD ---------- */
+function renderDashboard() {
+  const viewed = state.recentlyViewed.map(byId).filter(Boolean);
+  const fav = state.favorites.map(byId).filter(Boolean);
+  const saved = state.wishlist.map(byId).filter(Boolean);
+  const allRead = [...new Set([...state.recentlyViewed, ...state.favorites])].map(byId).filter(Boolean);
+
+  // favorite genres
+  const genreMap = {};
+  allRead.forEach(b => { genreMap[b.genre] = (genreMap[b.genre]||0) + 1; });
+  const sortedGenres = Object.entries(genreMap).sort((a,b)=>b[1]-a[1]);
+  const topGenreCount = sortedGenres[0]?.[1] || 1;
+
+  // streak
+  const streak = state.readingStreak.count;
+
+  // reading habits by day-of-week (simulated based on saved count)
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const habits = days.map((d,i) => ({ day: d, value: ((saved.length + viewed.length) * (Math.sin(i)+1.5))|0 }));
+  const maxHabit = Math.max(...habits.map(h => h.value), 1);
+
+  return `
+    <section style="padding:40px 0;">
+      <div class="container-x">
+        <h1 class="font-serif" style="font-size:clamp(30px,4vw,42px);font-weight:700;margin-bottom:6px;">Reading Dashboard</h1>
+        <p class="muted">Your personal reading journey at a glance.</p>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:32px 0;">
+          <div class="stat-card">
+            <div class="subtle" style="font-size:11px;text-transform:uppercase;">Reading Streak</div>
+            <div class="stat-num">${streak}</div>
+            <div class="subtle">day${streak!==1?'s':''} in a row 🔥</div>
+          </div>
+          <div class="stat-card">
+            <div class="subtle" style="font-size:11px;text-transform:uppercase;">Books Saved</div>
+            <div class="stat-num">${saved.length}</div>
+            <div class="subtle">on your shelf</div>
+          </div>
+          <div class="stat-card">
+            <div class="subtle" style="font-size:11px;text-transform:uppercase;">Books Viewed</div>
+            <div class="stat-num">${state.recentlyViewed.length}</div>
+            <div class="subtle">all time</div>
+          </div>
+          <div class="stat-card">
+            <div class="subtle" style="font-size:11px;text-transform:uppercase;">Favorites</div>
+            <div class="stat-num">${fav.length}</div>
+            <div class="subtle">❤️ loved books</div>
+          </div>
+        </div>
+
+        <div style="display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-bottom:32px;">
+          <div class="stat-card">
+            <h3 class="font-serif" style="font-size:20px;font-weight:700;margin-bottom:16px;">Favorite genres</h3>
+            ${sortedGenres.length ? sortedGenres.map(([g,c]) => `
+              <div style="margin-bottom:14px;">
+                <div class="flex justify-between text-sm mb-1">
+                  <span style="font-weight:500;">${g}</span>
+                  <span class="muted">${c}</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:${(c/topGenreCount)*100}%;"></div></div>
+              </div>
+            `).join('') : `<p class="muted text-sm">Browse some books to see your favorite genres.</p>`}
+          </div>
+
+          <div class="stat-card">
+            <h3 class="font-serif" style="font-size:20px;font-weight:700;margin-bottom:16px;">Reading habits</h3>
+            <div style="display:flex;align-items:flex-end;gap:8px;height:140px;">
+              ${habits.map(h => `
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;">
+                  <div style="width:100%;background:linear-gradient(to top, var(--accent), var(--gold));border-radius:6px 6px 0 0;height:${(h.value/maxHabit)*100}%;min-height:4px;transition:height .6s;"></div>
+                  <span class="subtle">${h.day}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card" style="margin-bottom:32px;">
+          <h3 class="font-serif" style="font-size:20px;font-weight:700;margin-bottom:16px;">Reading goals</h3>
+          <div class="grid gap-4" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+            ${[
+              { label: 'Books saved', cur: saved.length, goal: 25 },
+              { label: 'Genres explored', cur: Object.keys(genreMap).length, goal: 8 },
+              { label: 'Streak', cur: streak, goal: 7 },
+              { label: 'Authors discovered', cur: [...new Set(allRead.map(b=>b.authorId))].length, goal: 10 },
+            ].map(g => `
+              <div>
+                <div class="flex justify-between text-sm mb-1"><span>${g.label}</span><span class="muted">${g.cur}/${g.goal}</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width:${Math.min((g.cur/g.goal)*100,100)}%;"></div></div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        ${viewed.length ? `
+        <div>
+          <div class="section-head"><div><h2 class="section-title">Recently viewed</h2></div></div>
+          <div class="carousel">${viewed.slice(0,12).map(bookCardHTML).join('')}</div>
+        </div>` : ''}
+      </div>
+    </section>
+  `;
+}
+
+/* ---------- MOOD ---------- */
+function renderMood(moodId) {
+  const mood = MOODS.find(m => m.id === moodId);
+  if (!mood) return `<div class="container-x empty-state"><h2>Unknown mood</h2><a href="#/" class="link-accent">Back home</a></div>`;
+  const books = BOOKS.filter(b => b.mood.includes(moodId)).sort((a,b)=>b.rating-a.rating);
+
+  return `
+    <section style="padding:40px 0;">
+      <div class="container-x">
+        <a href="#/" class="link-accent text-sm" style="display:inline-flex;align-items:center;gap:6px;margin-bottom:20px;">← All moods</a>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px;">
+          <div style="font-size:56px;">${mood.emoji}</div>
+          <div>
+            <h1 class="font-serif" style="font-size:clamp(30px,4vw,42px);font-weight:700;margin:0;">Feeling ${mood.label}</h1>
+            <p class="muted">${books.length} books to match your mood.</p>
+          </div>
+        </div>
+
+        <div style="margin:28px 0;">
+          <div class="subtle" style="margin-bottom:8px;">Try another mood</div>
+          <div class="filter-row">
+            ${MOODS.map(m => `<a href="#/mood?mood=${m.id}" class="chip ${m.id===moodId?'active':''}" style="text-decoration:none;color:inherit;">${m.emoji} ${m.label}</a>`).join('')}
+          </div>
+        </div>
+
+        ${books.length ? `<div class="grid-books">${books.map(bookCardHTML).join('')}</div>` : `
+          <div class="empty-state">
+            <div class="empty-state-icon">${mood.emoji}</div>
+            <h3>No books tagged for this mood yet</h3>
+          </div>
+        `}
+      </div>
+    </section>
+  `;
+}
+
+/* =====================================================================
+   SEARCH LOGIC
+   ===================================================================== */
+function doHeroSearch() {
+  const q = document.getElementById('heroSearch').value.trim();
+  navigate('#/search?q=' + encodeURIComponent(q));
+}
+function doSearchFromInput() {
+  const q = document.getElementById('searchInput').value.trim();
+  navigate('#/search?q=' + encodeURIComponent(q));
+}
+
+let filterTimeout;
+function applyFiltersDebounced() {
+  clearTimeout(filterTimeout);
+  filterTimeout = setTimeout(applyFilters, 280);
+}
+function applyFilters() {
+  const { query } = parseRoute();
+  const q = document.getElementById('searchInput')?.value.trim() || query.q || '';
+  const params = new URLSearchParams();
+  if (q) params.set('q', q);
+  const g = document.getElementById('filterGenre')?.value; if (g) params.set('genre', g);
+  const a = document.getElementById('filterAuthor')?.value.trim(); if (a) params.set('author', a);
+  const r = document.getElementById('filterRating')?.value; if (r && r !== '0') params.set('minRating', r);
+  const yf = document.getElementById('filterYearFrom')?.value; if (yf) params.set('yearFrom', yf);
+  const yt = document.getElementById('filterYearTo')?.value; if (yt) params.set('yearTo', yt);
+  const s = document.getElementById('filterSort')?.value; if (s && s !== 'relevance') params.set('sort', s);
+  if (query.mood) params.set('mood', query.mood);
+  navigate('#/search' + (params.toString() ? '?' + params.toString() : ''));
+}
+function setMood(m) {
+  const { query } = parseRoute();
+  const params = new URLSearchParams();
+  Object.entries(query).forEach(([k,v]) => { if (k !== 'mood' && v) params.set(k, v); });
+  if (m) params.set('mood', m);
+  navigate('#/search' + (params.toString() ? '?' + params.toString() : ''));
+}
+
+function liveSearch(inputEl, suggEl) {
+  const q = inputEl.value.trim().toLowerCase();
+  if (!q) { suggEl.classList.remove('open'); return; }
+
+  // matches
+  const matches = BOOKS
+    .map(b => {
+      const title = b.title.toLowerCase(), author = b.author.toLowerCase();
+      let score = 99;
+      if (title.startsWith(q)) score = 0;
+      else if (title.includes(q)) score = 1;
+      else if (author.startsWith(q)) score = 2;
+      else if (author.includes(q)) score = 3;
+      else if (b.isbn.includes(q)) score = 2;
+      else if (b.tags.some(t => t.includes(q))) score = 4;
+      return { b, score };
+    })
+    .filter(x => x.score < 5)
+    .sort((a,b) => a.score - b.score)
+    .slice(0, 6);
+
+  if (matches.length === 0) { suggEl.classList.remove('open'); return; }
+
+  suggEl.innerHTML = matches.map(({ b }) => `
+    <a href="#/book/${b.id}" class="suggestion-item" style="text-decoration:none;color:inherit;">
+      <img src="${b.cover}" alt="" onerror="this.style.display='none'">
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${highlight(b.title, q)}</div>
+        <div class="subtle">${highlight(b.author, q)} · ${b.genre}</div>
+      </div>
+      <div class="rating-inline"><span class="stars">★</span> ${b.rating.toFixed(1)}</div>
+    </a>
+  `).join('');
+  suggEl.classList.add('open');
+}
+
+/* =====================================================================
+   COMPARE MODAL
+   ===================================================================== */
+function openCompare() {
+  const books = state.compareIds.map(byId).filter(Boolean);
+  if (books.length < 2) { showToast('Select at least 2 books to compare'); return; }
+  const fields = [
+    ['Author', b => b.author],
+    ['Genre', b => b.genre],
+    ['Year', b => b.year],
+    ['Pages', b => b.pages],
+    ['Language', b => b.language],
+    ['Publisher', b => b.publisher],
+    ['Rating', b => `★ ${b.rating.toFixed(1)} (${formatNum(b.ratingCount)})`],
+    ['Read time', b => readingTime(b.pages)],
+    ['ISBN', b => b.isbn],
+  ];
+
+  document.getElementById('modalContent').innerHTML = `
+    <div style="padding:24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);">
+      <h3 class="font-serif" style="font-size:22px;font-weight:700;margin:0;">Compare books</h3>
+      <button class="btn-icon" onclick="closeModal()">✕</button>
+    </div>
+    <div style="padding:24px;overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;min-width:600px;">
+        <thead>
+          <tr>
+            <th style="text-align:left;padding:10px;font-size:12px;color:var(--text-muted);text-transform:uppercase;"></th>
+            ${books.map(b => `<th style="text-align:left;padding:10px;min-width:160px;">
+              <img src="${b.cover}" style="width:60px;height:90px;object-fit:cover;border-radius:6px;margin-bottom:8px;" onerror="this.style.display='none'">
+              <div style="font-family:Fraunces,serif;font-size:15px;font-weight:600;">${b.title}</div>
+            </th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          ${fields.map(([label, fn]) => `
+            <tr style="border-top:1px solid var(--border);">
+              <td style="padding:12px 10px;font-weight:600;font-size:13px;color:var(--text-muted);">${label}</td>
+              ${books.map(b => `<td style="padding:12px 10px;font-size:14px;">${escape(String(fn(b)))}</td>`).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+      <div style="margin-top:20px;text-align:right;">
+        <button class="btn btn-ghost" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+
+/* =====================================================================
+   TOAST
+   ===================================================================== */
+function showToast(msg) {
+  const wrap = document.getElementById('toastWrap');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `<span>✓</span><span>${escape(msg)}</span>`;
+  wrap.appendChild(el);
+  setTimeout(() => { el.style.opacity = 0; el.style.transform = 'translateX(30px)'; el.style.transition = 'all .3s'; }, 2200);
+  setTimeout(() => el.remove(), 2600);
+}
+
+/* =====================================================================
+   INIT & EVENTS
+   ===================================================================== */
+function applyTheme() {
+  document.documentElement.dataset.theme = state.theme;
+  document.getElementById('iconSun').style.display = state.theme === 'dark' ? 'block' : 'none';
+  document.getElementById('iconMoon').style.display = state.theme === 'dark' ? 'none' : 'block';
+}
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  state.theme = state.theme === 'light' ? 'dark' : 'light';
+  persist(); applyTheme();
+});
+
+document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+  const panel = document.getElementById('mobileMenuPanel');
+  panel.classList.toggle('open');
+});
+document.getElementById('mobileMenuPanel').addEventListener('click', e => {
+  if (e.target.tagName === 'A') document.getElementById('mobileMenuPanel').classList.remove('open');
+});
+
+document.getElementById('modalBackdrop').addEventListener('click', e => {
+  if (e.target.id === 'modalBackdrop') closeModal();
+});
+
+// Sticky navbar shadow on scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 4);
+});
+
+// Delegated click for book cards
+document.addEventListener('click', e => {
+  const card = e.target.closest('.book-card');
+  if (card && !e.target.closest('button') && !e.target.closest('a')) {
+    navigate('#/book/' + card.dataset.bookId);
+  }
+});
+
+// Attach search handlers after each render via MutationObserver
+function bindSearchInputs() {
+  const heroInput = document.getElementById('heroSearch');
+  const heroSugg = document.getElementById('heroSuggestions');
+  if (heroInput && !heroInput.dataset.bound) {
+    heroInput.dataset.bound = '1';
+    heroInput.addEventListener('input', () => liveSearch(heroInput, heroSugg));
+    heroInput.addEventListener('keydown', e => { if (e.key === 'Enter') doHeroSearch(); });
+    heroInput.addEventListener('blur', () => setTimeout(()=>heroSugg.classList.remove('open'), 200));
+  }
+  const searchInput = document.getElementById('searchInput');
+  const searchSugg = document.getElementById('searchSuggestions');
+  if (searchInput && !searchInput.dataset.bound) {
+    searchInput.dataset.bound = '1';
+    searchInput.addEventListener('input', () => liveSearch(searchInput, searchSugg));
+    searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') doSearchFromInput(); });
+    searchInput.addEventListener('blur', () => setTimeout(()=>searchSugg.classList.remove('open'), 200));
+  }
+}
+
+// Observe DOM to bind search inputs after renders
+const observer = new MutationObserver(bindSearchInputs);
+observer.observe(document.getElementById('app'), { childList: true, subtree: true });
+
+// Expose for inline handlers
+window.doHeroSearch = doHeroSearch;
+window.doSearchFromInput = doSearchFromInput;
+window.applyFilters = applyFilters;
+window.applyFiltersDebounced = applyFiltersDebounced;
+window.setMood = setMood;
+window.toggleWishlist = toggleWishlist;
+window.toggleFavorite = toggleFavorite;
+window.toggleCompare = toggleCompare;
+window.clearCompare = clearCompare;
+window.openCompare = openCompare;
+window.closeModal = closeModal;
+window.rerenderIcons = rerenderIcons;
+window.showToast = showToast;
+window.route = route;
+
+// Go
+applyTheme();
+renderCompareBar();
+route();
+bindSearchInputs();
+</script>
+</body>
+</html>
